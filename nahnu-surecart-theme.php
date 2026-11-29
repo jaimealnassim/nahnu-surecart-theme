@@ -3,7 +3,7 @@
  * Plugin Name:       Nahnu Custom Theme for SureCart
  * Plugin URI:        https://www.nahnuplugins.com/wordpress-plugins/
  * Description:       Unofficial proof-of-concept plugin by Nahnu Plugins. Themes the SureCart mini cart, checkout, and account dashboard to match your brand — accent color, inputs, sidebar, and more — no CSS required.
- * Version:           1.0.3
+ * Version:           1.1.0
  * Requires at least: 6.0
  * Requires PHP:      8.0
  * Requires Plugins:  surecart
@@ -19,7 +19,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'NAHNU_SCT_VERSION', '1.0.3' );
+define( 'NAHNU_SCT_VERSION', '1.1.0' );
 define( 'NAHNU_SCT_FILE', __FILE__ );
 define( 'NAHNU_SCT_DIR', plugin_dir_path( __FILE__ ) );
 define( 'NAHNU_SCT_URL', plugin_dir_url( __FILE__ ) );
@@ -30,6 +30,8 @@ require_once NAHNU_SCT_DIR . 'includes/class-nahnu-sct-css-builder.php';
 require_once NAHNU_SCT_DIR . 'includes/class-nahnu-sct-frontend.php';
 require_once NAHNU_SCT_DIR . 'includes/class-nahnu-sct-admin.php';
 require_once NAHNU_SCT_DIR . 'includes/class-nahnu-sct-avatar.php';
+require_once NAHNU_SCT_DIR . 'includes/class-nahnu-sct-dashboard-menu.php';
+require_once NAHNU_SCT_DIR . 'includes/class-nahnu-sct-integrations.php';
 require_once NAHNU_SCT_DIR . 'includes/class-nahnu-sct-tools.php';
 
 /**
@@ -56,6 +58,8 @@ function nahnu_sct_init(): void {
 	nahnu_sct_maybe_migrate();
 	new Nahnu_SCT_Frontend();
 	new Nahnu_SCT_Avatar();
+	new Nahnu_SCT_Dashboard_Menu();
+	new Nahnu_SCT_Integrations();
 
 	if ( is_admin() ) {
 		new Nahnu_SCT_Admin();
