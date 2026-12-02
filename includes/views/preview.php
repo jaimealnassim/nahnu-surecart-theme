@@ -17,6 +17,10 @@ defined( 'ABSPATH' ) || exit;
 // the normal registration APIs and are printed here with wp_print_styles().
 wp_register_style( 'nahnu-sct-preview', NAHNU_SCT_URL . 'assets/css/preview-base.css', array(), NAHNU_SCT_VERSION );
 wp_add_inline_style( 'nahnu-sct-preview', wp_strip_all_tags( ( new Nahnu_SCT_CSS_Builder( $nahnu_sct_preview_settings ) )->build() ) );
+// Preview only: a checkout page takes its background from the theme, so show the chosen surface colour behind the sample form.
+if ( ! empty( $nahnu_sct_preview_settings['color_surface'] ) ) {
+	wp_add_inline_style( 'nahnu-sct-preview', '#pv-checkout{background:' . wp_strip_all_tags( $nahnu_sct_preview_settings['color_surface'] ) . '}' );
+}
 $nahnu_sct_avatar_url = isset( $preview_avatar_url ) ? $preview_avatar_url : '';
 ?>
 <!doctype html>
@@ -78,6 +82,7 @@ $nahnu_sct_avatar_url = isset( $preview_avatar_url ) ? $preview_avatar_url : '';
 											<svg class="wp-block-surecart-cart-line-item-remove__icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
 											<span class="wp-block-surecart-cart-line-item-remove__label">Remove</span>
 										</div>
+											<div class="wp-block-surecart-cart-line-item-save" role="button" style="font-size:14px"><span class="wp-block-surecart-cart-line-item-save__label">Save for later</span></div>
 									</div>
 								</div>
 							</div>
@@ -113,6 +118,7 @@ $nahnu_sct_avatar_url = isset( $preview_avatar_url ) ? $preview_avatar_url : '';
 											<svg class="wp-block-surecart-cart-line-item-remove__icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
 											<span class="wp-block-surecart-cart-line-item-remove__label">Remove</span>
 										</div>
+											<div class="wp-block-surecart-cart-line-item-save" role="button" style="font-size:14px"><span class="wp-block-surecart-cart-line-item-save__label">Save for later</span></div>
 									</div>
 								</div>
 							</div>
@@ -158,21 +164,26 @@ $nahnu_sct_avatar_url = isset( $preview_avatar_url ) ? $preview_avatar_url : '';
 
 <!-- ═══════════════ CHECKOUT ═══════════════ -->
 <div id="pv-checkout" class="pv-view">
-<div class="pv-checkout">
-	<div class="pv-h">Contact</div>
+<sc-checkout class="pv-checkout sc-checkout-container sc-align-center">
+	<sc-column class="is-sticky pv-summary-col">
+		<sc-heading class="pv-h">Order Summary</sc-heading>
+		<div class="pv-sumline"><span>Sample Product</span><span>$499.00</span></div>
+		<div class="pv-sumline total"><span>Total</span><span>$499.00</span></div>
+	</sc-column>
+	<sc-heading class="pv-h" style="margin-top:1.25em">Contact</sc-heading>
 	<div class="pv-row"><span class="input__label">Email</span><div class="input input--focused">customer@example.com</div></div>
 	<div class="pv-cols pv-row">
 		<div><span class="input__label">First name</span><div class="input">First name</div></div>
 		<div><span class="input__label">Last name</span><div class="input"><span class="ph">Last name</span></div></div>
 	</div>
 
-	<div class="pv-h" style="margin-top:1.5em">Plan</div>
+	<sc-heading class="pv-h" style="margin-top:1.5em">Plan</sc-heading>
 	<div class="choices pv-row">
 		<div class="choice choice--checked"><span class="radio"></span><div class="choice__title">Annual <div class="choice__desc">Billed once a year</div></div><span class="choice__price">$99 / yr</span></div>
 		<div class="choice"><span class="radio"></span><div class="choice__title">Monthly <div class="choice__desc">Cancel any time</div></div><span class="choice__price">$12 / mo</span></div>
 	</div>
 
-	<div class="pv-h" style="margin-top:1.5em">Payment</div>
+	<sc-heading class="pv-h" style="margin-top:1.5em">Payment</sc-heading>
 	<div class="pv-row"><span class="input__label">Card number</span><div class="input"><span class="ph">1234 1234 1234 1234</span></div></div>
 	<div class="pv-cols pv-row">
 		<div><span class="input__label">Expiry</span><div class="input"><span class="ph">MM / YY</span></div></div>
@@ -183,24 +194,25 @@ $nahnu_sct_avatar_url = isset( $preview_avatar_url ) ? $preview_avatar_url : '';
 	<div class="pv-summary">Subtotal <span>$499.00</span></div>
 	<div class="pv-summary">Tax <span>$0.00</span></div>
 	<div class="pv-summary total">Total <span>$499.00</span></div>
-	<div class="pv-row" style="margin-top:1.25em"><div class="button">Purchase</div></div>
-</div>
+	<div class="pv-row wpsc-surecart-optin" data-nst-optin hidden><label style="display:flex;align-items:flex-start;gap:.5em;font-size:.95em;line-height:1.4"><input type="checkbox" name="wpsc_optin" checked style="margin-top:.2em"> Keep me updated by email (sample opt-in)</label></div>
+	<div class="pv-row" style="margin-top:1.25em"><sc-order-submit><div class="button">Purchase</div></sc-order-submit></div>
+</sc-checkout>
 </div>
 
 <!-- ═══════════════ DASHBOARD ═══════════════ -->
 <div id="pv-dashboard" class="pv-view">
 <div class="page-template-template-surecart-dashboard has-columns">
 	<div class="dashboard-left">
-		<div class="pv-logo">YOUR STORE</div>
+		<div class="pv-logo sc-dashboard__logo"><a href="#">YOUR STORE</a></div>
 		<div>
-			<a class="tab tab--active" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Dashboard</a>
-			<a class="tab" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>Subscriptions</a>
-			<a class="tab" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Licenses</a>
-			<a class="tab" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Downloads</a>
-			<a class="tab" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Orders</a>
+			<a class="tab tab--active" href="#" data-nst-key="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Dashboard</a>
+			<a class="tab" href="#" data-nst-key="subscriptions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>Subscriptions</a>
+			<a class="tab" href="#" data-nst-key="licenses"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Licenses</a>
+			<a class="tab" href="#" data-nst-key="downloads"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Downloads</a>
+			<a class="tab" href="#" data-nst-key="orders"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Orders</a>
 		</div>
 		<div class="pv-user">
-			<span class="pv-avatar" id="pv-avatar">
+			<sc-avatar><span class="pv-avatar" id="pv-avatar">
 			<?php
 			if ( $nahnu_sct_avatar_url ) :
 				?>
@@ -208,7 +220,7 @@ $nahnu_sct_avatar_url = isset( $preview_avatar_url ) ? $preview_avatar_url : '';
 				<?php
 else :
 	?>
-				c<?php endif; ?></span>
+				c<?php endif; ?></span></sc-avatar>
 			<span>customer</span>
 		</div>
 	</div>
@@ -224,6 +236,8 @@ else :
 			<div class="card">
 				<div class="list-row"><div><b>#1002</b><small>Jun 14, 2026</small></div><div>Sample Product</div><div><span class="tag tag--success">Paid</span></div><b>$99.00</b></div>
 				<div class="list-row"><div><b>#1001</b><small>May 2, 2026</small></div><div>Second Product</div><div><span class="tag tag--success">Paid</span></div><b>$12.00</b></div>
+				<div class="list-row"><div><b>#1000</b><small>Apr 18, 2026</small></div><div>Third Product</div><div><span class="tag tag--warning">Processing</span></div><b>$49.00</b></div>
+				<div class="list-row"><div><b>#0999</b><small>Mar 3, 2026</small></div><div>Second Product</div><div><span class="tag tag--danger">Refunded</span></div><b>$12.00</b></div>
 			</div>
 		</div>
 	</div>

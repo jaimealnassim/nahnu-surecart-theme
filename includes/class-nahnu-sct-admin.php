@@ -178,6 +178,22 @@ class Nahnu_SCT_Admin {
 	}
 
 	/**
+	 * Optional colour: a picker plus a hex box that may be left empty, which
+	 * means "use SureCart's own colour". The hex box is the field that is saved.
+	 *
+	 * @param string $name Setting key.
+	 */
+	private function optional_color( string $name ): string {
+		$v    = (string) $this->s[ $name ];
+		$pick = '' !== $v ? $v : '#888888';
+		return '<span class="nst-opt-color">'
+			. '<input type="color" class="nst-opt-pick" value="' . esc_attr( $pick ) . '" aria-label="' . esc_attr__( 'Pick a colour', 'nahnu-surecart-theme' ) . '">'
+			. '<input type="text" class="nst-input nst-input--hex" name="' . esc_attr( $name ) . '" id="' . esc_attr( $name ) . '" value="' . esc_attr( $v ) . '" maxlength="7" placeholder="' . esc_attr__( 'Default', 'nahnu-surecart-theme' ) . '">'
+			. '<button type="button" class="nst-opt-clear" aria-label="' . esc_attr__( 'Use the SureCart default', 'nahnu-surecart-theme' ) . '"' . ( '' === $v ? ' hidden' : '' ) . '>&times;</button>'
+			. '</span>';
+	}
+
+	/**
 	 * Range slider with a live value readout.
 	 *
 	 * @param string $name Setting key.
@@ -206,6 +222,26 @@ class Nahnu_SCT_Admin {
 		echo '</header><div class="nst-rows">';
 	}
 
+	/**
+	 * Media Library picker for the login logo: a hidden ID field plus preview.
+	 */
+	private function logo_picker(): string {
+		$id   = (int) $this->s['login_logo_id'];
+		$logo = $id ? Nahnu_SCT_Settings::logo_image( $id ) : null;
+		$full = $logo ? $logo['url'] : '';
+		$url  = $id ? wp_get_attachment_image_url( $id, 'medium' ) : '';
+		if ( $id && ! $url ) {
+			$url = $full; // SVG has no resized copy.
+		}
+		return '<div class="nst-logo-pick" data-full="' . esc_url( $full ) . '" data-svg="' . ( $logo && $logo['svg'] ? '1' : '' ) . '">'
+			. '<input type="hidden" name="login_logo_id" id="login_logo_id" value="' . esc_attr( (string) $id ) . '">'
+			. '<input type="hidden" name="login_logo_trim" id="login_logo_trim" value="' . esc_attr( $this->s['login_logo_trim'] ) . '">'
+			. '<span class="nst-logo-thumb"' . ( $url ? '' : ' hidden' ) . '><img src="' . esc_url( (string) $url ) . '" alt=""></span>'
+			. '<button type="button" class="nst-btn" id="nst-logo-choose">' . esc_html__( 'Choose logo', 'nahnu-surecart-theme' ) . '</button>'
+			. '<button type="button" class="nst-btn nst-btn--ghost" id="nst-logo-remove"' . ( $id ? '' : ' hidden' ) . '>' . esc_html__( 'Remove', 'nahnu-surecart-theme' ) . '</button>'
+			. '</div>';
+	}
+
 	/** Close a card opened with section_open(). */
 	private function section_close(): void {
 		echo '</div></section>';
@@ -223,7 +259,7 @@ class Nahnu_SCT_Admin {
 
 		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- Read-only display state from the redirect after save; nothing is written here.
 		$tab = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : 'brand';
-		if ( ! in_array( $tab, array( 'brand', 'cart', 'checkout', 'account', 'tools', 'about' ), true ) ) {
+		if ( ! in_array( $tab, array( 'brand', 'cart', 'checkout', 'account', 'integrations', 'tools', 'about' ), true ) ) {
 			$tab = 'brand';
 		}
 		$notice = '';
@@ -236,12 +272,13 @@ class Nahnu_SCT_Admin {
 		$this->tab = $tab;
 
 		$nav = array(
-			'brand'    => array( __( 'Brand', 'nahnu-surecart-theme' ), 'M12 2 2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5' ),
-			'cart'     => array( __( 'Mini Cart', 'nahnu-surecart-theme' ), 'M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0' ),
-			'checkout' => array( __( 'Checkout', 'nahnu-surecart-theme' ), 'M1 4h22v16H1zM1 10h22' ),
-			'account'  => array( __( 'Account', 'nahnu-surecart-theme' ), 'M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8z' ),
-			'tools'    => array( __( 'Presets & Tools', 'nahnu-surecart-theme' ), 'M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z' ),
-			'about'    => array( __( 'About', 'nahnu-surecart-theme' ), 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 16v-4M12 8h.01' ),
+			'brand'        => array( __( 'Brand', 'nahnu-surecart-theme' ), 'M12 2 2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5' ),
+			'cart'         => array( __( 'Mini Cart', 'nahnu-surecart-theme' ), 'M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0' ),
+			'checkout'     => array( __( 'Checkout', 'nahnu-surecart-theme' ), 'M1 4h22v16H1zM1 10h22' ),
+			'account'      => array( __( 'Account', 'nahnu-surecart-theme' ), 'M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8z' ),
+			'tools'        => array( __( 'Presets & Tools', 'nahnu-surecart-theme' ), 'M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z' ),
+			'integrations' => array( __( 'Integrations', 'nahnu-surecart-theme' ), 'M12 22v-5M9 8V2M15 8V2M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8z' ),
+			'about'        => array( __( 'About', 'nahnu-surecart-theme' ), 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 16v-4M12 8h.01' ),
 		);
 		?>
 		<div class="nst-app" data-tab="<?php echo esc_attr( $tab ); ?>">
@@ -255,14 +292,6 @@ class Nahnu_SCT_Admin {
 						<p><?php esc_html_e( 'Unofficial. Styles the cart, checkout and account dashboard.', 'nahnu-surecart-theme' ); ?></p>
 					</div>
 				</div>
-				<nav class="nst-nav" aria-label="<?php esc_attr_e( 'Settings sections', 'nahnu-surecart-theme' ); ?>">
-					<?php foreach ( $nav as $key => [ $label, $icon ] ) : ?>
-						<button type="button" class="nst-tab<?php echo $key === $tab ? ' active' : ''; ?>" data-tab="<?php echo esc_attr( $key ); ?>">
-							<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="<?php echo esc_attr( $icon ); ?>"/></svg>
-							<span class="nst-tab-text"><?php echo esc_html( $label ); ?></span>
-						</button>
-					<?php endforeach; ?>
-				</nav>
 				<div class="nst-topbar-actions">
 					<span class="nst-save-state" id="nst-save-state" data-state="<?php echo esc_attr( '' !== $notice ? $notice : 'clean' ); ?>">
 						<span class="nst-save-state-dot"></span>
@@ -288,6 +317,29 @@ class Nahnu_SCT_Admin {
 
 			<div class="nst-body">
 
+				<!-- ── Section rail ─────────────────────────────── -->
+				<aside class="nst-rail">
+					<nav class="nst-nav" aria-label="<?php esc_attr_e( 'Settings sections', 'nahnu-surecart-theme' ); ?>">
+						<?php
+						$nst_groups = array(
+							__( 'Style', 'nahnu-surecart-theme' ) => array( 'brand', 'cart', 'checkout', 'account' ),
+							__( 'More', 'nahnu-surecart-theme' )  => array( 'tools', 'integrations', 'about' ),
+						);
+						foreach ( $nst_groups as $group_label => $group_keys ) :
+							?>
+							<p class="nst-rail-group"><?php echo esc_html( $group_label ); ?></p>
+							<?php foreach ( $group_keys as $key ) : ?>
+								<?php list( $label, $icon ) = $nav[ $key ]; ?>
+								<button type="button" class="nst-tab<?php echo $key === $tab ? ' active' : ''; ?>" data-tab="<?php echo esc_attr( $key ); ?>">
+									<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="<?php echo esc_attr( $icon ); ?>"/></svg>
+									<span class="nst-tab-text"><?php echo esc_html( $label ); ?></span>
+								</button>
+								<ul class="nst-rail-index" data-for="<?php echo esc_attr( $key ); ?>"></ul>
+							<?php endforeach; ?>
+						<?php endforeach; ?>
+					</nav>
+				</aside>
+
 				<!-- ── Settings ─────────────────────────────────── -->
 				<main class="nst-main">
 					<form method="post" action="" id="nst-form" class="nst-form">
@@ -299,6 +351,7 @@ class Nahnu_SCT_Admin {
 						<?php $this->panel_cart(); ?>
 						<?php $this->panel_checkout(); ?>
 						<?php $this->panel_account(); ?>
+						<?php $this->panel_integrations(); ?>
 
 						<div class="nst-panel<?php echo 'tools' === $tab ? ' active' : ''; ?>" id="nst-tab-tools">
 							<?php Nahnu_SCT_Tools::render_tools_tab(); ?>
@@ -322,11 +375,18 @@ class Nahnu_SCT_Admin {
 							<button type="button" class="nst-pv-btn" data-view="checkout"><?php esc_html_e( 'Checkout', 'nahnu-surecart-theme' ); ?></button>
 							<button type="button" class="nst-pv-btn" data-view="dashboard"><?php esc_html_e( 'Dashboard', 'nahnu-surecart-theme' ); ?></button>
 						</div>
+						<button type="button" class="nst-pv-device" id="nst-pv-rtl" aria-pressed="false" title="<?php esc_attr_e( 'Preview right-to-left (Arabic, Hebrew)', 'nahnu-surecart-theme' ); ?>">
+							<span>RTL</span>
+						</button>
+						<button type="button" class="nst-pv-device" id="nst-pv-device" aria-pressed="false" title="<?php esc_attr_e( 'Show the preview at phone width', 'nahnu-surecart-theme' ); ?>">
+							<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+							<span><?php esc_html_e( 'Phone', 'nahnu-surecart-theme' ); ?></span>
+						</button>
 						<span class="nst-preview-status" id="nst-preview-status"><?php esc_html_e( 'Live preview', 'nahnu-surecart-theme' ); ?></span>
 					</div>
 					<iframe id="nst-preview" class="nst-preview-frame" title="<?php esc_attr_e( 'Theme preview', 'nahnu-surecart-theme' ); ?>"
 						srcdoc="<?php echo esc_attr( Nahnu_SCT_Tools::preview_doc( $s ) ); ?>"></iframe>
-					<p class="nst-preview-note"><?php esc_html_e( 'Built from SureCart 4.10 class names and stylesheet rules. A cart customised in the Site Editor may differ slightly.', 'nahnu-surecart-theme' ); ?></p>
+					<p class="nst-preview-note"><?php esc_html_e( 'Built from SureCart 4.14 class names and stylesheet rules. A cart customised in the Site Editor may differ slightly.', 'nahnu-surecart-theme' ); ?></p>
 				</aside>
 
 			</div>
@@ -379,10 +439,21 @@ class Nahnu_SCT_Admin {
 		$sw .= '</div>';
 		$this->row( __( 'Accent', 'nahnu-surecart-theme' ), $this->color( 'accent_color' ) . '<input type="text" class="nst-input nst-input--hex" id="accent_color_hex" value="' . esc_attr( $s['accent_color'] ) . '" maxlength="7" aria-label="Hex">', __( 'Buttons, selected states, focus rings. Text colour on it is chosen automatically for contrast.', 'nahnu-surecart-theme' ), 'accent_color' );
 		$this->row( __( 'Quick picks', 'nahnu-surecart-theme' ), $sw );
+		/* translators: %s: the contrast ratio, for example 3.6 */
+		$contrast_msg = __( 'Button text on this accent colour is hard to read (contrast %s:1, 4.5:1 or more is recommended). Try a darker or a lighter accent.', 'nahnu-surecart-theme' );
+		echo '<p class="nst-warn" id="nst-contrast" role="status" hidden data-template="' . esc_attr( $contrast_msg ) . '"></p>';
+		$this->section_close();
+
+		$this->section_open( __( 'Text & surface colours', 'nahnu-surecart-theme' ), __( 'For a dark theme or a custom palette. Empty keeps SureCart\'s own colours. The checkout page background comes from your WordPress theme, not from this plugin.', 'nahnu-surecart-theme' ) );
+		$this->row( __( 'Surface', 'nahnu-surecart-theme' ), $this->optional_color( 'color_surface' ), __( 'Cart drawer, plan cards and dashboard cards.', 'nahnu-surecart-theme' ), 'color_surface' );
+		$this->row( __( 'Body text', 'nahnu-surecart-theme' ), $this->optional_color( 'color_text' ), __( 'Cart, checkout and dashboard rows.', 'nahnu-surecart-theme' ), 'color_text' );
+		$this->row( __( 'Muted text', 'nahnu-surecart-theme' ), $this->optional_color( 'color_muted' ), __( 'Descriptions, plan names and helper text.', 'nahnu-surecart-theme' ), 'color_muted' );
 		$this->section_close();
 
 		$this->section_open( __( 'Typography', 'nahnu-surecart-theme' ) );
 		$this->row( __( 'Font family', 'nahnu-surecart-theme' ), $this->text( 'font_family', "'Inter', sans-serif", 'lg' ), __( 'Blank inherits your theme font. Any CSS font stack works.', 'nahnu-surecart-theme' ), 'font_family' );
+		$this->row( __( 'Heading font', 'nahnu-surecart-theme' ), $this->text( 'heading_font', "'Playfair Display', serif", 'lg' ), __( 'Checkout and cart headings. Blank uses the font above.', 'nahnu-surecart-theme' ), 'heading_font' );
+		$this->row( __( 'Base font size', 'nahnu-surecart-theme' ), $this->text( 'base_font_size', '16px' ), __( 'Checkout text size (SureCart uses 16px). Blank keeps it.', 'nahnu-surecart-theme' ), 'base_font_size' );
 		$this->section_close();
 
 		( new Nahnu_SCT_Avatar() )->render_ui( $s );
@@ -514,17 +585,20 @@ class Nahnu_SCT_Admin {
 		$this->row( __( 'Divider colour', 'nahnu-surecart-theme' ), $this->color( 'cart_border_color' ), __( 'Lines between items and above the subtotal.', 'nahnu-surecart-theme' ), 'cart_border_color' );
 		$this->row( __( 'Backdrop opacity', 'nahnu-surecart-theme' ), $this->range( 'cart_backdrop_opacity', '0', '1', '0.05' ), __( 'How much the page dims behind the open cart.', 'nahnu-surecart-theme' ), 'cart_backdrop_opacity' );
 		$this->row( __( 'Checkout button radius', 'nahnu-surecart-theme' ), $this->text( 'cart_btn_radius', '9px' ), '', 'cart_btn_radius' );
+		$this->row( __( 'Item image radius', 'nahnu-surecart-theme' ), $this->text( 'cart_img_radius', '8px' ), __( 'Blank matches the input field radius.', 'nahnu-surecart-theme' ), 'cart_img_radius' );
 		$this->section_close();
 
-		$this->section_open( __( 'Floating bubble', 'nahnu-surecart-theme' ), __( 'The fixed cart button shown while the cart has items.', 'nahnu-surecart-theme' ) );
+		$this->section_open( __( 'Floating bubble', 'nahnu-surecart-theme' ), __( 'The fixed cart button shown while the cart has items. On right-to-left sites SureCart moves it to the left corner by itself.', 'nahnu-surecart-theme' ) );
 		$this->row( __( 'Show bubble', 'nahnu-surecart-theme' ), $this->toggle( 'bubble_enabled' ), '', 'bubble_enabled' );
 		$this->row( __( 'Size', 'nahnu-surecart-theme' ), '<span class="nst-pair">' . $this->text( 'bubble_width', '56px' ) . '<span class="nst-pair-x">×</span>' . $this->text( 'bubble_height', '56px' ) . '</span>', __( 'Width × height.', 'nahnu-surecart-theme' ), 'bubble_width' );
 		$this->row( __( 'Corner radius', 'nahnu-surecart-theme' ), $this->text( 'bubble_radius', '999px' ), __( '999px for a circle, 0 for square.', 'nahnu-surecart-theme' ), 'bubble_radius' );
-		$this->row( __( 'Offset from edge', 'nahnu-surecart-theme' ), '<span class="nst-pair">' . $this->text( 'bubble_bottom', '28px' ) . '<span class="nst-pair-x">·</span>' . $this->text( 'bubble_right', '28px' ) . '</span>', __( 'Bottom · right.', 'nahnu-surecart-theme' ), 'bubble_bottom' );
+		$this->row( __( 'Count badge', 'nahnu-surecart-theme' ), '<span class="nst-pair">' . $this->optional_color( 'bubble_badge_bg' ) . $this->optional_color( 'bubble_badge_text' ) . '</span>', __( 'Background and number colour. Empty uses the accent.', 'nahnu-surecart-theme' ), 'bubble_badge_bg' );
+		$this->row( __( 'Offset from edge', 'nahnu-surecart-theme' ), '<span class="nst-pair">' . $this->text( 'bubble_bottom', '28px' ) . '<span class="nst-pair-x">·</span>' . $this->text( 'bubble_right', '28px' ) . '</span>', __( 'Bottom · side (the right, or the left on right-to-left sites).', 'nahnu-surecart-theme' ), 'bubble_bottom' );
 		$this->section_close();
 
 		$this->section_open( __( 'Features', 'nahnu-surecart-theme' ) );
 		$this->row( __( 'Quantity controls', 'nahnu-surecart-theme' ), $this->toggle( 'show_qty_controls' ), __( '+ / − stepper on each line item.', 'nahnu-surecart-theme' ), 'show_qty_controls' );
+		$this->row( __( 'Save for later', 'nahnu-surecart-theme' ), $this->toggle( 'show_save_later' ), __( 'The link on each line item (SureCart 4.12 and newer).', 'nahnu-surecart-theme' ), 'show_save_later' );
 		$this->row( __( 'Coupon field', 'nahnu-surecart-theme' ), $this->toggle( 'show_coupon' ), __( 'Promo-code entry inside the cart.', 'nahnu-surecart-theme' ), 'show_coupon' );
 		$this->section_close();
 
@@ -556,6 +630,60 @@ class Nahnu_SCT_Admin {
 		);
 		$this->section_close();
 
+		$this->section_open( __( 'Buttons', 'nahnu-surecart-theme' ), __( 'The main Pay button on the checkout and the Checkout button in the mini cart.', 'nahnu-surecart-theme' ) );
+		$this->row( __( 'Corner radius', 'nahnu-surecart-theme' ), $this->text( 'btn_radius', '8px' ), __( 'Pay button. Empty matches the input fields. The cart button has its own radius on the Mini Cart tab.', 'nahnu-surecart-theme' ), 'btn_radius' );
+		$this->row( __( 'Hover colour', 'nahnu-surecart-theme' ), $this->optional_color( 'btn_hover' ), __( 'Empty keeps SureCart\'s own hover effect.', 'nahnu-surecart-theme' ), 'btn_hover' );
+		$this->row(
+			__( 'Text weight', 'nahnu-surecart-theme' ),
+			$this->select(
+				'btn_weight',
+				array(
+					''    => __( 'SureCart default', 'nahnu-surecart-theme' ),
+					'500' => __( 'Medium', 'nahnu-surecart-theme' ),
+					'600' => __( 'Semibold', 'nahnu-surecart-theme' ),
+					'700' => __( 'Bold', 'nahnu-surecart-theme' ),
+					'800' => __( 'Extra bold', 'nahnu-surecart-theme' ),
+				)
+			),
+			'',
+			'btn_weight'
+		);
+		$this->row(
+			__( 'Text case', 'nahnu-surecart-theme' ),
+			$this->select(
+				'btn_transform',
+				array(
+					'none'       => __( 'As written', 'nahnu-surecart-theme' ),
+					'uppercase'  => __( 'UPPERCASE', 'nahnu-surecart-theme' ),
+					'capitalize' => __( 'Capitalise Each Word', 'nahnu-surecart-theme' ),
+				)
+			),
+			'',
+			'btn_transform'
+		);
+		$this->section_close();
+
+		$this->section_open( __( 'Order summary & layout', 'nahnu-surecart-theme' ), __( 'Summary styling applies to the sticky Order Summary column of two-column checkouts. Empty keeps SureCart\'s own look.', 'nahnu-surecart-theme' ) );
+		$this->row( __( 'Summary background', 'nahnu-surecart-theme' ), $this->optional_color( 'summary_bg' ), '', 'summary_bg' );
+		$this->row( __( 'Summary corner radius', 'nahnu-surecart-theme' ), $this->text( 'summary_radius', '12px' ), '', 'summary_radius' );
+		$this->row(
+			__( 'Form width', 'nahnu-surecart-theme' ),
+			$this->select(
+				'form_width',
+				array(
+					''      => __( 'SureCart default · 500px', 'nahnu-surecart-theme' ),
+					'480px' => '480px',
+					'600px' => '600px',
+					'720px' => '720px',
+					'960px' => '960px',
+				)
+			),
+			__( 'Width of the centred checkout form.', 'nahnu-surecart-theme' ),
+			'form_width'
+		);
+		$this->row( __( 'Column gap', 'nahnu-surecart-theme' ), $this->text( 'column_gap', '4.5em' ), __( 'Space between the summary and the form columns.', 'nahnu-surecart-theme' ), 'column_gap' );
+		$this->section_close();
+
 		$this->section_open( __( 'Labels & layout', 'nahnu-surecart-theme' ) );
 		$this->row( __( 'Label colour', 'nahnu-surecart-theme' ), $this->color( 'input_label_color' ), '', 'input_label_color' );
 		$this->row(
@@ -574,6 +702,161 @@ class Nahnu_SCT_Admin {
 		);
 		$this->row( __( 'Row spacing', 'nahnu-surecart-theme' ), $this->text( 'form_row_spacing', '1.125rem' ), __( 'Gap between form rows.', 'nahnu-surecart-theme' ), 'form_row_spacing' );
 		$this->row( __( 'Plan card radius', 'nahnu-surecart-theme' ), $this->text( 'choice_radius', '8px' ), __( 'Price / plan selector cards.', 'nahnu-surecart-theme' ), 'choice_radius' );
+		$this->section_close();
+
+		$this->panel_close();
+	}
+
+	/**
+	 * Rows to show in the side-menu editor: the saved list, then any SureCart item it does not mention yet.
+	 *
+	 * @return array<int,array<string,mixed>>
+	 */
+	private function menu_editor_rows(): array {
+		$defaults = Nahnu_SCT_Settings::menu_builtin_items();
+		$extras   = Nahnu_SCT_Settings::menu_extra_items();
+		$rows     = array();
+		$seen     = array();
+		foreach ( (array) $this->s['dash_menu'] as $row ) {
+			$rows[]              = $row;
+			$seen[ $row['key'] ] = true;
+		}
+		foreach ( $defaults as $key => $label ) {
+			if ( ! isset( $seen[ $key ] ) ) {
+				$rows[] = array(
+					'key'   => $key,
+					'label' => '',
+					'show'  => ! isset( $extras[ $key ] ), // Extra pages start switched off.
+				);
+			}
+		}
+		return $rows;
+	}
+
+	/**
+	 * One row of the side-menu editor.
+	 *
+	 * @param string $index Row index, or a placeholder for the template.
+	 * @param array  $row   Row values.
+	 */
+	private function menu_editor_row( string $index, array $row ): void {
+		$defaults  = Nahnu_SCT_Settings::menu_builtin_items();
+		$extras    = Nahnu_SCT_Settings::menu_extra_items();
+		$key       = (string) $row['key'];
+		$is_custom = 0 === strpos( $key, 'custom_' );
+		$name      = 'dash_menu[' . $index . ']';
+		$show      = ! empty( $row['show'] );
+		?>
+		<div class="nst-menu-row<?php echo $is_custom ? ' is-custom' : ''; ?>" data-key="<?php echo esc_attr( $key ); ?>"<?php echo isset( $extras[ $key ] ) ? ' data-extra="' . esc_attr( $extras[ $key ][0] ) . '"' : ''; ?>>
+			<input type="hidden" name="<?php echo esc_attr( $name ); ?>[key]" value="<?php echo esc_attr( $key ); ?>">
+			<span class="nst-menu-move">
+				<button type="button" class="nst-menu-up" aria-label="<?php esc_attr_e( 'Move up', 'nahnu-surecart-theme' ); ?>">&#8593;</button>
+				<button type="button" class="nst-menu-down" aria-label="<?php esc_attr_e( 'Move down', 'nahnu-surecart-theme' ); ?>">&#8595;</button>
+			</span>
+			<span class="nst-menu-fields">
+				<input type="text" class="nst-input nst-menu-label" name="<?php echo esc_attr( $name ); ?>[label]" maxlength="40"
+					value="<?php echo esc_attr( $row['label'] ); ?>"
+					placeholder="<?php echo esc_attr( $is_custom ? __( 'Link text', 'nahnu-surecart-theme' ) : $defaults[ $key ] ); ?>"
+					aria-label="<?php esc_attr_e( 'Menu label', 'nahnu-surecart-theme' ); ?>">
+				<?php if ( $is_custom ) : ?>
+					<input type="text" class="nst-input nst-menu-url" name="<?php echo esc_attr( $name ); ?>[url]" maxlength="300"
+						value="<?php echo esc_attr( $row['url'] ?? '' ); ?>" placeholder="https://"
+						aria-label="<?php esc_attr_e( 'Link address', 'nahnu-surecart-theme' ); ?>">
+					<select class="nst-select nst-menu-icon" name="<?php echo esc_attr( $name ); ?>[icon]" aria-label="<?php esc_attr_e( 'Icon', 'nahnu-surecart-theme' ); ?>">
+						<?php foreach ( Nahnu_SCT_Settings::menu_icons() as $icon ) : ?>
+							<option value="<?php echo esc_attr( $icon ); ?>"<?php selected( $row['icon'] ?? 'link', $icon ); ?>><?php echo esc_html( $icon ); ?></option>
+						<?php endforeach; ?>
+					</select>
+				<?php endif; ?>
+			</span>
+			<?php if ( 'dashboard' === $key ) : ?>
+				<input type="hidden" name="<?php echo esc_attr( $name ); ?>[show]" value="1">
+				<span class="nst-menu-fixed"><?php esc_html_e( 'Always shown', 'nahnu-surecart-theme' ); ?></span>
+			<?php else : ?>
+				<label class="nst-menu-show">
+					<input type="checkbox" name="<?php echo esc_attr( $name ); ?>[show]" value="1"<?php checked( $show ); ?>>
+					<?php esc_html_e( 'Show', 'nahnu-surecart-theme' ); ?>
+				</label>
+			<?php endif; ?>
+			<?php if ( $is_custom ) : ?>
+				<button type="button" class="nst-menu-del"><?php esc_html_e( 'Remove', 'nahnu-surecart-theme' ); ?></button>
+			<?php endif; ?>
+		</div>
+		<?php
+	}
+
+	/**
+	 * Account tab: rename, hide, reorder and add dashboard side-menu links.
+	 */
+	private function menu_editor(): void {
+		$this->section_open(
+			__( 'Side menu', 'nahnu-surecart-theme' ),
+			__( 'Rename, hide and reorder the customer dashboard menu, or add your own links. Licenses, Payment history, Account details and Billing details are other SureCart pages: tick Show to add them. Leave a label blank to keep SureCart\'s text. Needs SureCart 4.10 or newer.', 'nahnu-surecart-theme' )
+		);
+		?>
+		<div class="nst-menu" id="nst-menu">
+			<?php
+			foreach ( $this->menu_editor_rows() as $i => $row ) {
+				$this->menu_editor_row( (string) $i, $row );
+			}
+			?>
+		</div>
+		<template id="nst-menu-tpl">
+			<?php
+			$this->menu_editor_row(
+				'__I__',
+				array(
+					'key'   => 'custom___K__',
+					'label' => '',
+					'show'  => true,
+					'url'   => '',
+					'icon'  => 'link',
+				)
+			);
+			?>
+		</template>
+		<div class="nst-menu-foot">
+			<button type="button" class="nst-av-btn" id="nst-menu-add"><?php esc_html_e( 'Add a link', 'nahnu-surecart-theme' ); ?></button>
+			<span class="nst-menu-note"><?php esc_html_e( 'Items added by other plugins keep their place at the end. SureCart\'s own Account and Billing links in its separate account menu are not changed here.', 'nahnu-surecart-theme' ); ?></span>
+		</div>
+		<?php
+		$this->section_close();
+	}
+
+
+	/**
+	 * Integrations tab: make other plugins match the brand.
+	 */
+	private function panel_integrations(): void {
+		$this->panel_open( 'integrations', __( 'Integrations', 'nahnu-surecart-theme' ), __( 'Make other plugins match your brand colour.', 'nahnu-surecart-theme' ) );
+
+		$this->section_open(
+			__( 'WP Smart Consent', 'nahnu-surecart-theme' ),
+			__( 'The marketing opt-in checkbox it adds to your SureCart checkout.', 'nahnu-surecart-theme' )
+		);
+		if ( Nahnu_SCT_Integrations::wpsc_active() ) {
+			$version = Nahnu_SCT_Integrations::wpsc_version();
+			if ( Nahnu_SCT_Integrations::wpsc_has_api() ) {
+				/* translators: %s: plugin version number */
+				$status = sprintf( __( 'Active, version %s', 'nahnu-surecart-theme' ), $version );
+				$hint   = '';
+			} else {
+				/* translators: %s: plugin version number */
+				$status = sprintf( __( 'Active, version %s', 'nahnu-surecart-theme' ), $version );
+				$hint   = __( 'Update to 1.5.5 or newer for the full integration. The checkout checkbox colour still works.', 'nahnu-surecart-theme' );
+			}
+			$chip = '<span class="nst-status nst-status--on">' . esc_html( $status ) . '</span>';
+		} else {
+			$hint = __( 'The switch is kept and takes effect once the plugin is active.', 'nahnu-surecart-theme' );
+			$chip = '<span class="nst-status">' . esc_html__( 'Not active on this site', 'nahnu-surecart-theme' ) . '</span>';
+		}
+		$this->row( __( 'Status', 'nahnu-surecart-theme' ), $chip, $hint );
+		$this->row(
+			__( 'Use the brand colour for the checkmark', 'nahnu-surecart-theme' ),
+			$this->toggle( 'wpsc_use_brand' ),
+			__( 'Uses the accent colour from the Brand tab. Nothing is saved in WP Smart Consent: switch it off to go back to its own colour.', 'nahnu-surecart-theme' ),
+			'wpsc_use_brand'
+		);
 		$this->section_close();
 
 		$this->panel_close();
@@ -600,7 +883,41 @@ class Nahnu_SCT_Admin {
 			'',
 			'dashboard_sidebar_w'
 		);
+		$this->row(
+			__( 'Hide Back Home on phones', 'nahnu-surecart-theme' ),
+			$this->toggle( 'mobile_hide_back' ),
+			__( 'On phones the top of the account page shows just your logo on the left and the menu button on the right.', 'nahnu-surecart-theme' ),
+			'mobile_hide_back'
+		);
 		$this->section_close();
+
+		$this->section_open( __( 'Login screen', 'nahnu-surecart-theme' ) );
+		$this->row(
+			__( 'Email only', 'nahnu-surecart-theme' ),
+			$this->toggle( 'login_email_only' ),
+			__( 'The login field says "Email address" instead of "Username or Email Address", like a store. Only the wording changes.', 'nahnu-surecart-theme' ),
+			'login_email_only'
+		);
+		$this->row(
+			__( 'Sign-in near the top', 'nahnu-surecart-theme' ),
+			$this->toggle( 'login_compact' ),
+			__( 'SureCart centres the sign-in box in the whole window, which leaves a lot of space above it. This places it near the top instead.', 'nahnu-surecart-theme' ),
+			'login_compact'
+		);
+		$this->row(
+			__( 'Logo', 'nahnu-surecart-theme' ),
+			$this->logo_picker(),
+			__( 'Shown on the login page and at the top of the account sidebar, linked to your home page. Choose an image from the Media Library: PNG, JPG, WebP or SVG (SVG needs a plugin that allows SVG uploads). A transparent background works best.', 'nahnu-surecart-theme' )
+		);
+		$this->row(
+			__( 'Logo width', 'nahnu-surecart-theme' ),
+			$this->text( 'login_logo_width', '160px' ),
+			__( 'From 40px to 400px. Empty uses 160px.', 'nahnu-surecart-theme' ),
+			'login_logo_width'
+		);
+		$this->section_close();
+
+		$this->menu_editor();
 
 		$this->section_open( __( 'Cards & rows', 'nahnu-surecart-theme' ) );
 		$this->row( __( 'Card border', 'nahnu-surecart-theme' ), $this->color( 'dashboard_card_border' ), '', 'dashboard_card_border' );
@@ -620,6 +937,15 @@ class Nahnu_SCT_Admin {
 		);
 		$this->row( __( 'Row divider', 'nahnu-surecart-theme' ), $this->color( 'dashboard_row_border' ), '', 'dashboard_row_border' );
 		$this->row( __( 'Row hover', 'nahnu-surecart-theme' ), $this->color( 'dashboard_row_hover' ), '', 'dashboard_row_hover' );
+		$this->section_close();
+
+		$this->section_open( __( 'Status badges', 'nahnu-surecart-theme' ), __( 'The small labels on orders and subscriptions. Empty keeps SureCart\'s own colours.', 'nahnu-surecart-theme' ) );
+		$this->row( __( 'Paid or active · background', 'nahnu-surecart-theme' ), $this->optional_color( 'badge_paid_bg' ), '', 'badge_paid_bg' );
+		$this->row( __( 'Paid or active · text', 'nahnu-surecart-theme' ), $this->optional_color( 'badge_paid_text' ), '', 'badge_paid_text' );
+		$this->row( __( 'Pending · background', 'nahnu-surecart-theme' ), $this->optional_color( 'badge_pending_bg' ), __( 'Processing orders and past-due subscriptions. Also recolours other warning messages on the account pages.', 'nahnu-surecart-theme' ), 'badge_pending_bg' );
+		$this->row( __( 'Pending · text', 'nahnu-surecart-theme' ), $this->optional_color( 'badge_pending_text' ), '', 'badge_pending_text' );
+		$this->row( __( 'Refunded or failed · background', 'nahnu-surecart-theme' ), $this->optional_color( 'badge_refunded_bg' ), __( 'Refunded, failed and canceled labels share one style in SureCart. Also recolours error messages on the account pages.', 'nahnu-surecart-theme' ), 'badge_refunded_bg' );
+		$this->row( __( 'Refunded or failed · text', 'nahnu-surecart-theme' ), $this->optional_color( 'badge_refunded_text' ), '', 'badge_refunded_text' );
 		$this->section_close();
 
 		$this->section_open( __( 'Navigation', 'nahnu-surecart-theme' ) );

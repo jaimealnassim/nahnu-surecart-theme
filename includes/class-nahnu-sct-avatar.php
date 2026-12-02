@@ -18,7 +18,7 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Default profile photo for customers without a Gravatar.
+ * Default profile photo shown on the front end instead of the Gravatar or initial.
  */
 class Nahnu_SCT_Avatar {
 
@@ -100,18 +100,38 @@ class Nahnu_SCT_Avatar {
 	// ── Front-end filter ──────────────────────────────────────────────────────
 
 	/**
-	 * Swap in the chosen default image when the user has no Gravatar.
+	 * Swap in the chosen default image on the front end (not wp-admin or comments).
 	 *
 	 * @param array $args        Avatar args from get_avatar_data().
-	 * @param mixed $id_or_email Unused; required by the filter signature.
+	 * @param mixed $id_or_email User ID, email, user, post or comment the avatar is for.
 	 * @return array
 	 */
-	public function inject_avatar_data( $args, $id_or_email ): array { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed -- Filter signature.
+	public function inject_avatar_data( $args, $id_or_email ): array {
 		if ( ! is_array( $args ) || ! empty( $args['force_default'] ) ) {
 			return (array) $args;
 		}
 
-		$url = $this->get_avatar_url();
+		// Leave wp-admin (admin bar, Users list) and comment avatars alone.
+		if ( is_admin() || $id_or_email instanceof WP_Comment ) {
+			return $args;
+		}
+
+		$settings = Nahnu_SCT_Settings::get();
+
+		// Only when the customer has no Gravatar: hand our image to Gravatar as
+		// its "default image" (the d= parameter). Gravatar then serves the
+		// customer's own photo when there is one and fetches ours when there
+		// is not. WordPress URL-encodes the value for us.
+		if ( 'no_gravatar' === $settings['avatar_mode'] ) {
+			$fallback = $this->get_avatar_url( array( 256, 256 ) );
+			if ( ! $fallback ) {
+				return $args;
+			}
+			$args['default'] = $fallback;
+			return $args;
+		}
+
+		$url = $this->get_avatar_url( 'full' );
 		if ( ! $url ) {
 			return $args;
 		}
@@ -124,14 +144,16 @@ class Nahnu_SCT_Avatar {
 	/**
 	 * Get the configured avatar URL.
 	 * Checks: media library attachment → preset PNG → empty.
+	 *
+	 * @param string|int[] $size Image size for a Media Library image.
 	 */
-	private function get_avatar_url(): string {
+	private function get_avatar_url( $size = 'full' ): string {
 		$settings = Nahnu_SCT_Settings::get();
 
 		// Media library image.
 		$attachment_id = (int) ( $settings['default_avatar_id'] ?? 0 );
 		if ( $attachment_id ) {
-			$url = self::attachment_url( $attachment_id, 'full' );
+			$url = self::attachment_url( $attachment_id, $size );
 			if ( '' !== $url ) {
 				return $url;
 			}
@@ -179,8 +201,8 @@ class Nahnu_SCT_Avatar {
 			wp_send_json_error( 'Permissions.' );
 		}
 		$id = isset( $_POST['attachment_id'] ) ? absint( wp_unslash( $_POST['attachment_id'] ) ) : 0;
-		if ( ! $id || ! get_post( $id ) ) {
-			wp_send_json_error( 'Invalid attachment.' );
+		if ( ! $id || ! wp_attachment_is_image( $id ) || 'image/svg+xml' === get_post_mime_type( $id ) ) {
+			wp_send_json_error( 'Please choose a PNG, JPG, GIF or WebP image.' );
 		}
 		$settings                          = Nahnu_SCT_Settings::get();
 		$settings['default_avatar_id']     = $id;
@@ -254,14 +276,14 @@ class Nahnu_SCT_Avatar {
 		<section class="nst-section">
 			<header class="nst-section-head">
 				<h2><?php esc_html_e( 'Default profile photo', 'nahnu-surecart-theme' ); ?></h2>
-				<p><?php esc_html_e( 'Shown on the account dashboard for customers without a Gravatar, instead of their initial.', 'nahnu-surecart-theme' ); ?></p>
+				<p><?php esc_html_e( 'Shown on the account dashboard and customer menus instead of the customer\'s Gravatar or initial.', 'nahnu-surecart-theme' ); ?></p>
 			</header>
 			<div class="nst-rows">
 
 				<div class="nst-row">
 					<div class="nst-row-label">
 						<label><?php esc_html_e( 'Custom image', 'nahnu-surecart-theme' ); ?></label>
-						<span class="nst-hint"><?php esc_html_e( 'PNG, JPG or WebP · 200×200px recommended.', 'nahnu-surecart-theme' ); ?></span>
+						<span class="nst-hint"><?php esc_html_e( 'Upload a new image or pick one from your Media Library. PNG, JPG or WebP, square, 200×200px or larger.', 'nahnu-surecart-theme' ); ?></span>
 					</div>
 					<div class="nst-row-control nst-av">
 						<div id="nst-av-circle" class="nst-av-circle">
@@ -274,7 +296,7 @@ class Nahnu_SCT_Avatar {
 						<div class="nst-av-actions">
 							<div id="nst-avatar-pick" class="nst-av-btn" role="button" tabindex="0">
 								<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-								<?php echo $has ? esc_html__( 'Change photo', 'nahnu-surecart-theme' ) : esc_html__( 'Media Library', 'nahnu-surecart-theme' ); ?>
+								<?php echo $has ? esc_html__( 'Change photo', 'nahnu-surecart-theme' ) : esc_html__( 'Upload or choose photo', 'nahnu-surecart-theme' ); ?>
 							</div>
 							<div id="nst-avatar-remove" class="nst-av-btn nst-av-remove" role="button" tabindex="0" <?php echo $has ? '' : 'hidden'; ?>>
 								<?php esc_html_e( 'Remove', 'nahnu-surecart-theme' ); ?>
@@ -301,10 +323,48 @@ class Nahnu_SCT_Avatar {
 					</div>
 				</div>
 
+
+				<div class="nst-row">
+					<div class="nst-row-label">
+						<label for="avatar_mode"><?php esc_html_e( 'When to use it', 'nahnu-surecart-theme' ); ?></label>
+						<span class="nst-hint"><?php esc_html_e( 'Choose whether the photo replaces every Gravatar or only fills in when the customer has none.', 'nahnu-surecart-theme' ); ?></span>
+					</div>
+					<div class="nst-row-control">
+						<select class="nst-select" name="avatar_mode" id="avatar_mode">
+							<option value="always"<?php selected( $s['avatar_mode'] ?? 'always', 'always' ); ?>><?php esc_html_e( 'Always (replace Gravatars)', 'nahnu-surecart-theme' ); ?></option>
+							<option value="no_gravatar"<?php selected( $s['avatar_mode'] ?? 'always', 'no_gravatar' ); ?>><?php esc_html_e( 'Only when the customer has no Gravatar', 'nahnu-surecart-theme' ); ?></option>
+						</select>
+					</div>
+				</div>
+
+				<div class="nst-row">
+					<div class="nst-row-label">
+						<label for="avatar_shape"><?php esc_html_e( 'Shape', 'nahnu-surecart-theme' ); ?></label>
+						<span class="nst-hint"><?php esc_html_e( 'The shape of every profile photo on the account pages.', 'nahnu-surecart-theme' ); ?></span>
+					</div>
+					<div class="nst-row-control">
+						<select class="nst-select" name="avatar_shape" id="avatar_shape">
+							<option value="circle"<?php selected( $s['avatar_shape'] ?? 'circle', 'circle' ); ?>><?php esc_html_e( 'Circle', 'nahnu-surecart-theme' ); ?></option>
+							<option value="rounded"<?php selected( $s['avatar_shape'] ?? 'circle', 'rounded' ); ?>><?php esc_html_e( 'Rounded square', 'nahnu-surecart-theme' ); ?></option>
+							<option value="square"<?php selected( $s['avatar_shape'] ?? 'circle', 'square' ); ?>><?php esc_html_e( 'Square', 'nahnu-surecart-theme' ); ?></option>
+						</select>
+					</div>
+				</div>
+
+				<div class="nst-row">
+					<div class="nst-row-label">
+						<label for="avatar_size"><?php esc_html_e( 'Size', 'nahnu-surecart-theme' ); ?></label>
+						<span class="nst-hint"><?php esc_html_e( 'Leave empty to keep the size SureCart uses (34px on the dashboard).', 'nahnu-surecart-theme' ); ?></span>
+					</div>
+					<div class="nst-row-control">
+						<input type="text" class="nst-input nst-input--sm" name="avatar_size" id="avatar_size" value="<?php echo esc_attr( $s['avatar_size'] ?? '' ); ?>" placeholder="34px">
+					</div>
+				</div>
+
 			</div>
 			<footer class="nst-section-foot">
 				<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-				<span><strong><?php esc_html_e( 'Experimental.', 'nahnu-surecart-theme' ); ?></strong> <?php esc_html_e( 'SureCart passes the avatar URL through esc_url(), so only regular https:// images work (presets and Media Library uploads do). If the dashboard still shows an initial after saving, clear any page cache.', 'nahnu-surecart-theme' ); ?></span>
+				<span><?php esc_html_e( 'Uploaded photos are added to your Media Library. On the front end the image replaces the Gravatar or initial, or only fills in when there is no Gravatar if you choose that above. It is never used in comments or wp-admin. The no-Gravatar option needs a site that is reachable from the internet, because Gravatar fetches the image itself. If the dashboard still shows an old photo after saving, clear any page cache.', 'nahnu-surecart-theme' ); ?></span>
 			</footer>
 		</section>
 		<?php

@@ -2,7 +2,7 @@
 # This file is distributed under the GPL-2.0-or-later license.
 msgid ""
 msgstr ""
-"Project-Id-Version: Nahnu Custom Theme for SureCart 1.0.3\n"
+"Project-Id-Version: Nahnu Custom Theme for SureCart 1.1.1\n"
 "Report-Msgid-Bugs-To: https://www.nahnuplugins.com/wordpress-plugins/\n"
 "POT-Creation-Date: 2025-06-20T00:00:00+00:00\n"
 "MIME-Version: 1.0\n"
@@ -16,32 +16,7 @@ msgstr ""
 "X-Generator: Nahnu Plugins\n"
 "X-Domain: nahnu-surecart-theme\n"
 
-#. Plugin Name of the plugin
-#: nahnu-surecart-theme.php
-msgid "Nahnu Custom Theme for SureCart"
-msgstr ""
-
-#. Plugin URI of the plugin
-#: nahnu-surecart-theme.php
-msgid "https://www.nahnuplugins.com/wordpress-plugins/"
-msgstr ""
-
-#. Description of the plugin
-#: nahnu-surecart-theme.php
-msgid "Unofficial proof-of-concept plugin by Nahnu Plugins. Themes the SureCart mini cart, checkout, and account dashboard to match your brand — accent color, inputs, sidebar, and more — no CSS required."
-msgstr ""
-
-#. Author of the plugin
-#: nahnu-surecart-theme.php
-msgid "ja1me4"
-msgstr ""
-
-#. Author URI of the plugin
-#: nahnu-surecart-theme.php
-msgid "https://www.nahnuplugins.com"
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:42 includes/class-nahnu-sct-admin.php:254
+#: includes/class-nahnu-sct-admin.php:42 includes/class-nahnu-sct-admin.php:291
 msgid "Nahnu Custom Theme for SureCart"
 msgstr ""
 
@@ -49,594 +24,1099 @@ msgstr ""
 msgid "Custom Theme for SureCart"
 msgstr ""
 
-#: includes/class-nahnu-sct-admin.php:73 includes/class-nahnu-sct-tools.php:190
+#: includes/class-nahnu-sct-admin.php:73 includes/class-nahnu-sct-tools.php:361
 msgid "Insufficient permissions."
 msgstr ""
 
-#: includes/class-nahnu-sct-admin.php:239 includes/class-nahnu-sct-admin.php:359
-msgid "Brand"
+#: includes/class-nahnu-sct-admin.php:190
+msgid "Pick a colour"
 msgstr ""
 
-#: includes/class-nahnu-sct-admin.php:240 includes/class-nahnu-sct-admin.php:490
-msgid "Mini Cart"
+#: includes/class-nahnu-sct-admin.php:191
+msgid "Default"
 msgstr ""
 
-#: includes/class-nahnu-sct-admin.php:241 includes/class-nahnu-sct-admin.php:322 includes/class-nahnu-sct-admin.php:529
-msgid "Checkout"
+#: includes/class-nahnu-sct-admin.php:192
+msgid "Use the SureCart default"
 msgstr ""
 
-#: includes/class-nahnu-sct-admin.php:242 includes/class-nahnu-sct-admin.php:577
-msgid "Account"
+#: includes/class-nahnu-sct-admin.php:240
+msgid "Choose logo"
 msgstr ""
 
-#: includes/class-nahnu-sct-admin.php:243 includes/class-nahnu-sct-tools.php:304
-msgid "Presets & Tools"
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:244
-msgid "About"
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:255
-msgid "Unofficial. Styles the cart, checkout and account dashboard."
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:258
-msgid "Settings sections"
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:272
-msgid "Saved — live on your site"
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:273
-msgid "Reset to defaults"
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:274
-msgid "No unsaved changes"
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:279
-msgid "Reset every setting to its default?"
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:280
-msgid "Reset"
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:284
-msgid "Save changes"
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:321
-msgid "Cart"
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:323
-msgid "Dashboard"
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:325
-msgid "Live preview"
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:327
-msgid "Theme preview"
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:329
-msgid "Built from SureCart 4.10 class names and stylesheet rules. A cart customised in the Site Editor may differ slightly."
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:359
-msgid "The accent colour is used on every button, badge, focus ring and selected state across all three areas."
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:361
-msgid "Accent colour"
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:380
-msgid "Accent"
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:380
-msgid "Buttons, selected states, focus rings. Text colour on it is chosen automatically for contrast."
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:381
-msgid "Quick picks"
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:384
-msgid "Typography"
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:385
-msgid "Font family"
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:385
-msgid "Blank inherits your theme font. Any CSS font stack works."
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:404
-msgid "Works with SureCart"
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:406
-msgid "Marketing consent, not a cookie banner. It adds one opt-in checkbox to your SureCart checkout, sends each opt-in to your email tools and keeps a tamper-evident consent log. It works alongside your existing cookie plugin."
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:408
-msgid "Turn on SureCart in the plugin's Checkouts settings and choose where the checkbox appears."
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:409
-msgid "Connect your email tools by pasting an API key. Your lists and tags load automatically."
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:410
-msgid "Opt-ins are forwarded to your tools and logged as they happen. If a tool is down, checkout carries on, so customers never wait on your CRM."
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:415 includes/class-nahnu-sct-admin.php:434
-msgid "Free"
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:417
-msgid "This is how we run SureCart behind Bunny. It caches your HTML at Bunny.net's edge, deploys edge rules, syncs cache purges, and builds bypass rules from SureCart's own pages automatically, with no URLs to enter by hand."
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:418
-msgid "An independent tool, not affiliated with or endorsed by Bunny.net."
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:422
-msgid "Link in bio"
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:424
-msgid "Our link-in-bio plugin: self-hosted bio pages on your own site, sold as a single payment. Multilingual pages, country targeting, built-in themes and video support."
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:428
-msgid "Cloudflare"
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:430
-msgid "One-click Cloudflare rules for your WordPress site."
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:436
-msgid "Our free login protection plugin: lockouts, CAPTCHA, two-factor authentication, passkeys and geo-blocking, with its logs kept in your own database."
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:445
-msgid "About Nahnu Plugins"
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:446
-msgid "We build WordPress plugins and sell them on our own sites with SureCart."
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:451
-msgid "This plugin started as the styling layer we needed for our own plugin sites. Every store we run on SureCart needs a cart, checkout and account area that match its brand, and we did not want to maintain custom CSS on each one. So we put the settings in one place, with a live preview, and now we are sharing it with anyone else selling with SureCart."
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:452
-msgid "It is an unofficial proof of concept, not affiliated with or endorsed by SureCart. Feedback and ideas are welcome."
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:456
-msgid "Our plugins"
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:477
-msgid "Visit site"
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:484
-msgid "These are plain links. This plugin does not connect to any of these sites or send them any data."
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:490
-msgid "The slide-out cart drawer and the floating cart bubble."
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:492
-msgid "Drawer"
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:494
-msgid "Width"
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:498
-msgid "Narrow · 360px"
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:499
-msgid "Default · 420px"
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:500
-msgid "Wide · 480px"
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:501
-msgid "Extra wide · 540px"
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:507
-msgid "Divider colour"
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:507
-msgid "Lines between items and above the subtotal."
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:508
-msgid "Backdrop opacity"
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:508
-msgid "How much the page dims behind the open cart."
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:509
-msgid "Checkout button radius"
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:512
-msgid "Floating bubble"
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:512
-msgid "The fixed cart button shown while the cart has items."
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:513
-msgid "Show bubble"
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:514
-msgid "Size"
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:514
-msgid "Width × height."
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:515 includes/class-nahnu-sct-admin.php:537
-msgid "Corner radius"
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:515
-msgid "999px for a circle, 0 for square."
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:516
-msgid "Offset from edge"
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:516
-msgid "Bottom · right."
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:519
-msgid "Features"
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:520
-msgid "Quantity controls"
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:520
-msgid "+ / − stepper on each line item."
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:521
-msgid "Coupon field"
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:521
-msgid "Promo-code entry inside the cart."
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:529
-msgid "Form fields and plan selectors on the checkout page. These are applied through SureCart's own design tokens."
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:531
-msgid "Input fields"
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:532
-msgid "Border"
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:533
-msgid "Border on hover"
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:533
-msgid "Focus uses the accent colour."
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:534
-msgid "Background"
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:535
-msgid "Text"
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:536
-msgid "Placeholder"
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:539
-msgid "Shadow"
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:543
-msgid "None · flat"
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:544
-msgid "Subtle · SureCart default"
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:552
-msgid "Labels & layout"
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:553
-msgid "Label colour"
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:555
-msgid "Label weight"
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:559
-msgid "Normal"
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:560
-msgid "Medium"
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:561
-msgid "Semibold"
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:562
-msgid "Bold"
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:568
-msgid "Row spacing"
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:568
-msgid "Gap between form rows."
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:569
-msgid "Plan card radius"
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:569
-msgid "Price / plan selector cards."
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:577
-msgid "The customer dashboard: sidebar, cards, rows and navigation."
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:579
-msgid "Page & sidebar"
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:580
-msgid "Page background"
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:581
-msgid "Sidebar background"
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:583
-msgid "Sidebar width"
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:587
-msgid "Narrow · 260px"
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:589
-msgid "SureCart default · 325px"
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:590
-msgid "Wide · 360px"
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:598
-msgid "Cards & rows"
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:599
-msgid "Card border"
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:600
-msgid "Card radius"
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:602
-msgid "Card shadow"
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:606
-msgid "None"
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:607
-msgid "Subtle"
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:608
-msgid "Elevated"
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:614
-msgid "Row divider"
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:615
-msgid "Row hover"
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:618
-msgid "Navigation"
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:619
-msgid "Active item background"
-msgstr ""
-
-#: includes/class-nahnu-sct-admin.php:620
-msgid "Active item text"
-msgstr ""
-
-#: includes/class-nahnu-sct-avatar.php:256
-msgid "Default profile photo"
-msgstr ""
-
-#: includes/class-nahnu-sct-avatar.php:257
-msgid "Shown on the account dashboard for customers without a Gravatar, instead of their initial."
-msgstr ""
-
-#: includes/class-nahnu-sct-avatar.php:263
-msgid "Custom image"
-msgstr ""
-
-#: includes/class-nahnu-sct-avatar.php:264
-msgid "PNG, JPG or WebP · 200×200px recommended."
-msgstr ""
-
-#: includes/class-nahnu-sct-avatar.php:277
-msgid "Change photo"
-msgstr ""
-
-#: includes/class-nahnu-sct-avatar.php:277
-msgid "Media Library"
-msgstr ""
-
-#: includes/class-nahnu-sct-avatar.php:280
+#: includes/class-nahnu-sct-admin.php:241 includes/class-nahnu-sct-admin.php:782 includes/class-nahnu-sct-avatar.php:302
 msgid "Remove"
 msgstr ""
 
-#: includes/class-nahnu-sct-avatar.php:289
-msgid "Or a preset"
+#: includes/class-nahnu-sct-admin.php:275 includes/class-nahnu-sct-admin.php:419
+msgid "Brand"
 msgstr ""
 
-#: includes/class-nahnu-sct-avatar.php:290
-msgid "Simple neutral silhouettes."
+#: includes/class-nahnu-sct-admin.php:276 includes/class-nahnu-sct-admin.php:568
+msgid "Mini Cart"
 msgstr ""
 
-#: includes/class-nahnu-sct-avatar.php:307
-msgid "Experimental."
+#: includes/class-nahnu-sct-admin.php:277 includes/class-nahnu-sct-admin.php:375 includes/class-nahnu-sct-admin.php:610
+msgid "Checkout"
 msgstr ""
 
-#: includes/class-nahnu-sct-avatar.php:307
-msgid "SureCart passes the avatar URL through esc_url(), so only regular https:// images work (presets and Media Library uploads do). If the dashboard still shows an initial after saving, clear any page cache."
+#: includes/class-nahnu-sct-admin.php:278 includes/class-nahnu-sct-admin.php:867
+msgid "Account"
 msgstr ""
 
-#: includes/class-nahnu-sct-tools.php:274
-msgid "Unsaved changes"
+#: includes/class-nahnu-sct-admin.php:279 includes/class-nahnu-sct-tools.php:482
+msgid "Presets & Tools"
 msgstr ""
 
-#: includes/class-nahnu-sct-tools.php:305
-msgid "Start from a preset, or move your settings between sites."
+#: includes/class-nahnu-sct-admin.php:280 includes/class-nahnu-sct-admin.php:831
+msgid "Integrations"
 msgstr ""
 
-#: includes/class-nahnu-sct-tools.php:309
-msgid "Settings imported and saved."
+#: includes/class-nahnu-sct-admin.php:281
+msgid "About"
 msgstr ""
 
-#: includes/class-nahnu-sct-tools.php:311
-msgid "That file did not contain valid theme settings."
+#: includes/class-nahnu-sct-admin.php:292
+msgid "Unofficial. Styles the cart, checkout and account dashboard."
 msgstr ""
 
-#: includes/class-nahnu-sct-tools.php:316
-msgid "Presets"
+#: includes/class-nahnu-sct-admin.php:301
+msgid "Saved — live on your site"
 msgstr ""
 
-#: includes/class-nahnu-sct-tools.php:317
-msgid "Fills every setting from a starting point. The preview updates at once; nothing is saved until you click Save changes."
+#: includes/class-nahnu-sct-admin.php:302
+msgid "Reset to defaults"
 msgstr ""
 
-#: includes/class-nahnu-sct-tools.php:336
-msgid "Export"
+#: includes/class-nahnu-sct-admin.php:303
+msgid "No unsaved changes"
 msgstr ""
 
-#: includes/class-nahnu-sct-tools.php:337
-msgid "Download the saved settings as JSON to reuse on another site. A Media Library avatar is site-specific and is not included; a preset avatar is."
+#: includes/class-nahnu-sct-admin.php:308
+msgid "Reset every setting to its default?"
 msgstr ""
 
-#: includes/class-nahnu-sct-tools.php:342
-msgid "Download settings JSON"
+#: includes/class-nahnu-sct-admin.php:309
+msgid "Reset"
 msgstr ""
 
-#: includes/class-nahnu-sct-tools.php:357
-msgid "Import"
+#: includes/class-nahnu-sct-admin.php:313
+msgid "Save changes"
 msgstr ""
 
-#: includes/class-nahnu-sct-tools.php:358
-msgid "Upload a JSON file exported from this plugin, or paste its contents. Importing saves immediately and replaces the matching settings."
+#: includes/class-nahnu-sct-admin.php:322
+msgid "Settings sections"
 msgstr ""
 
-#: includes/class-nahnu-sct-tools.php:366
-msgid "Choose JSON file"
+#: includes/class-nahnu-sct-admin.php:325
+msgid "Style"
 msgstr ""
 
-#: includes/class-nahnu-sct-tools.php:369
-msgid "No file chosen"
+#: includes/class-nahnu-sct-admin.php:326
+msgid "More"
 msgstr ""
 
-#: includes/class-nahnu-sct-tools.php:373
-msgid "Import and overwrite the current settings?"
+#: includes/class-nahnu-sct-admin.php:374
+msgid "Cart"
 msgstr ""
 
-#: includes/class-nahnu-sct-tools.php:374
-msgid "Import & save"
+#: includes/class-nahnu-sct-admin.php:376 includes/class-nahnu-sct-settings.php:480
+msgid "Dashboard"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:378
+msgid "Preview right-to-left (Arabic, Hebrew)"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:381
+msgid "Show the preview at phone width"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:383
+msgid "Phone"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:385
+msgid "Live preview"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:387
+msgid "Theme preview"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:389
+msgid "Built from SureCart 4.14 class names and stylesheet rules. A cart customised in the Site Editor may differ slightly."
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:419
+msgid "The accent colour is used on every button, badge, focus ring and selected state across all three areas."
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:421
+msgid "Accent colour"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:440
+msgid "Accent"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:440
+msgid "Buttons, selected states, focus rings. Text colour on it is chosen automatically for contrast."
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:441
+msgid "Quick picks"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:443
+msgid "Button text on this accent colour is hard to read (contrast %s:1, 4.5:1 or more is recommended). Try a darker or a lighter accent."
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:447
+msgid "Text & surface colours"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:447
+msgid "For a dark theme or a custom palette. Empty keeps SureCart's own colours. The checkout page background comes from your WordPress theme, not from this plugin."
 msgstr ""
 
 #: includes/class-nahnu-sct-admin.php:448
-msgid "Nahnu Custom Theme for SureCart is an independent, unofficial plugin."
+msgid "Surface"
 msgstr ""
 
 #: includes/class-nahnu-sct-admin.php:448
-msgid "It is not made, reviewed, endorsed, sponsored or supported by SureCart or its owners, and it is not affiliated with them in any way."
+msgid "Cart drawer, plan cards and dashboard cards."
 msgstr ""
 
 #: includes/class-nahnu-sct-admin.php:449
-msgid "The name \"SureCart\" is used only to describe which plugin this one works with. All SureCart names, logos and trademarks belong to their respective owners."
+msgid "Body text"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:449
+msgid "Cart, checkout and dashboard rows."
 msgstr ""
 
 #: includes/class-nahnu-sct-admin.php:450
-msgid "Please do not contact SureCart for help with this plugin. If something looks wrong in your cart, checkout or account area, turn this plugin off to check, and send questions or bug reports to us instead."
+msgid "Muted text"
 msgstr ""
 
-#: includes/class-nahnu-sct-admin.php
+#: includes/class-nahnu-sct-admin.php:450
+msgid "Descriptions, plan names and helper text."
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:453
+msgid "Typography"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:454
+msgid "Font family"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:454
+msgid "Blank inherits your theme font. Any CSS font stack works."
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:455
+msgid "Heading font"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:455
+msgid "Checkout and cart headings. Blank uses the font above."
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:456
+msgid "Base font size"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:456
+msgid "Checkout text size (SureCart uses 16px). Blank keeps it."
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:475
+msgid "Works with SureCart"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:477
+msgid "Marketing consent, not a cookie banner. It adds one opt-in checkbox to your SureCart checkout, sends each opt-in to your email tools and keeps a tamper-evident consent log. It works alongside your existing cookie plugin."
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:479
+msgid "Turn on SureCart in the plugin's Checkouts settings and choose where the checkbox appears."
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:480
+msgid "Connect your email tools by pasting an API key. Your lists and tags load automatically."
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:481
+msgid "Opt-ins are forwarded to your tools and logged as they happen. If a tool is down, checkout carries on, so customers never wait on your CRM."
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:486 includes/class-nahnu-sct-admin.php:505
+msgid "Free"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:488
+msgid "This is how we run SureCart behind Bunny. It caches your HTML at Bunny.net's edge, deploys edge rules, syncs cache purges, and builds bypass rules from SureCart's own pages automatically, with no URLs to enter by hand."
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:489
+msgid "An independent tool, not affiliated with or endorsed by Bunny.net."
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:493
+msgid "Link in bio"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:495
+msgid "Our link-in-bio plugin: self-hosted bio pages on your own site, sold as a single payment. Multilingual pages, country targeting, built-in themes and video support."
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:499
+msgid "Cloudflare"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:501
+msgid "One-click Cloudflare rules for your WordPress site."
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:507
+msgid "Our free login protection plugin: lockouts, CAPTCHA, two-factor authentication, passkeys and geo-blocking, with its logs kept in your own database."
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:516
+msgid "About Nahnu Plugins"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:517
+msgid "We build WordPress plugins and sell them on our own sites with SureCart."
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:522
+msgid "This plugin started as the styling layer we needed for our own plugin sites. Every store we run on SureCart needs a cart, checkout and account area that match its brand, and we did not want to maintain custom CSS on each one. So we put the settings in one place, with a live preview, and now we are sharing it with anyone else selling with SureCart."
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:523
+msgid "It is an unofficial proof of concept, not affiliated with or endorsed by SureCart. Feedback and ideas are welcome."
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:527
+msgid "Our plugins"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:548
+msgid "Visit site"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:555
+msgid "These are plain links. This plugin does not connect to any of these sites or send them any data."
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:557
 msgid "Disclaimer"
 msgstr ""
 
-#: includes/class-nahnu-sct-admin.php
+#: includes/class-nahnu-sct-admin.php:559
 msgid "This is NOT an official SureCart plugin."
 msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:559
+msgid "Nahnu Custom Theme for SureCart is an independent, unofficial plugin."
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:559
+msgid "It is not made, reviewed, endorsed, sponsored or supported by SureCart or its owners, and it is not affiliated with them in any way."
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:560
+msgid "The name \"SureCart\" is used only to describe which plugin this one works with. All SureCart names, logos and trademarks belong to their respective owners."
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:561
+msgid "Please do not contact SureCart for help with this plugin. If something looks wrong in your cart, checkout or account area, turn this plugin off to check, and send questions or bug reports to us instead."
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:568
+msgid "The slide-out cart drawer and the floating cart bubble."
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:570
+msgid "Drawer"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:572
+msgid "Width"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:576
+msgid "Narrow · 360px"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:577
+msgid "Default · 420px"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:578
+msgid "Wide · 480px"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:579
+msgid "Extra wide · 540px"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:585
+msgid "Divider colour"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:585
+msgid "Lines between items and above the subtotal."
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:586
+msgid "Backdrop opacity"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:586
+msgid "How much the page dims behind the open cart."
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:587
+msgid "Checkout button radius"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:588
+msgid "Item image radius"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:588
+msgid "Blank matches the input field radius."
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:591
+msgid "Floating bubble"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:591
+msgid "The fixed cart button shown while the cart has items. On right-to-left sites SureCart moves it to the left corner by itself."
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:592
+msgid "Show bubble"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:593 includes/class-nahnu-sct-avatar.php:356
+msgid "Size"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:593
+msgid "Width × height."
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:594 includes/class-nahnu-sct-admin.php:618 includes/class-nahnu-sct-admin.php:634
+msgid "Corner radius"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:594
+msgid "999px for a circle, 0 for square."
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:595
+msgid "Count badge"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:595
+msgid "Background and number colour. Empty uses the accent."
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:596
+msgid "Offset from edge"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:596
+msgid "Bottom · side (the right, or the left on right-to-left sites)."
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:599
+msgid "Features"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:600
+msgid "Quantity controls"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:600
+msgid "+ / − stepper on each line item."
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:601
+msgid "Save for later"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:601
+msgid "The link on each line item (SureCart 4.12 and newer)."
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:602
+msgid "Coupon field"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:602
+msgid "Promo-code entry inside the cart."
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:610
+msgid "Form fields and plan selectors on the checkout page. These are applied through SureCart's own design tokens."
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:612
+msgid "Input fields"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:613
+msgid "Border"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:614
+msgid "Border on hover"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:614
+msgid "Focus uses the accent colour."
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:615
+msgid "Background"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:616
+msgid "Text"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:617
+msgid "Placeholder"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:620
+msgid "Shadow"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:624
+msgid "None · flat"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:625
+msgid "Subtle · SureCart default"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:633
+msgid "Buttons"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:633
+msgid "The main Pay button on the checkout and the Checkout button in the mini cart."
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:634
+msgid "Pay button. Empty matches the input fields. The cart button has its own radius on the Mini Cart tab."
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:635
+msgid "Hover colour"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:635
+msgid "Empty keeps SureCart's own hover effect."
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:637
+msgid "Text weight"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:641
+msgid "SureCart default"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:642 includes/class-nahnu-sct-admin.php:695
+msgid "Medium"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:643 includes/class-nahnu-sct-admin.php:696
+msgid "Semibold"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:644 includes/class-nahnu-sct-admin.php:697
+msgid "Bold"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:645
+msgid "Extra bold"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:652
+msgid "Text case"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:656
+msgid "As written"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:657
+msgid "UPPERCASE"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:658
+msgid "Capitalise Each Word"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:666
+msgid "Order summary & layout"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:666
+msgid "Summary styling applies to the sticky Order Summary column of two-column checkouts. Empty keeps SureCart's own look."
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:667
+msgid "Summary background"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:668
+msgid "Summary corner radius"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:670
+msgid "Form width"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:674
+msgid "SureCart default · 500px"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:681
+msgid "Width of the centred checkout form."
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:684
+msgid "Column gap"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:684
+msgid "Space between the summary and the form columns."
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:687
+msgid "Labels & layout"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:688
+msgid "Label colour"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:690
+msgid "Label weight"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:694
+msgid "Normal"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:703
+msgid "Row spacing"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:703
+msgid "Gap between form rows."
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:704
+msgid "Plan card radius"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:704
+msgid "Price / plan selector cards."
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:753
+msgid "Move up"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:754
+msgid "Move down"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:759
+msgid "Link text"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:760
+msgid "Menu label"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:764
+msgid "Link address"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:765
+msgid "Icon"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:774
+msgid "Always shown"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:778
+msgid "Show"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:793
+msgid "Side menu"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:794
+msgid "Rename, hide and reorder the customer dashboard menu, or add your own links. Licenses, Payment history, Account details and Billing details are other SureCart pages: tick Show to add them. Leave a label blank to keep SureCart's text. Needs SureCart 4.10 or newer."
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:819
+msgid "Add a link"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:820
+msgid "Items added by other plugins keep their place at the end. SureCart's own Account and Billing links in its separate account menu are not changed here."
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:831
+msgid "Make other plugins match your brand colour."
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:834
+msgid "WP Smart Consent"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:835
+msgid "The marketing opt-in checkbox it adds to your SureCart checkout."
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:841 includes/class-nahnu-sct-admin.php:845
+msgid "Active, version %s"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:846
+msgid "Update to 1.5.5 or newer for the full integration. The checkout checkbox colour still works."
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:850
+msgid "The switch is kept and takes effect once the plugin is active."
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:851
+msgid "Not active on this site"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:853
+msgid "Status"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:855
+msgid "Use the brand colour for the checkmark"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:857
+msgid "Uses the accent colour from the Brand tab. Nothing is saved in WP Smart Consent: switch it off to go back to its own colour."
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:867
+msgid "The customer dashboard: sidebar, cards, rows and navigation."
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:869
+msgid "Page & sidebar"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:870
+msgid "Page background"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:871
+msgid "Sidebar background"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:873
+msgid "Sidebar width"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:877
+msgid "Narrow · 260px"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:879
+msgid "SureCart default · 325px"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:880
+msgid "Wide · 360px"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:887
+msgid "Hide Back Home on phones"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:889
+msgid "On phones the top of the account page shows just your logo on the left and the menu button on the right."
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:894
+msgid "Login screen"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:896
+msgid "Email only"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:898
+msgid "The login field says \"Email address\" instead of \"Username or Email Address\", like a store. Only the wording changes."
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:902
+msgid "Sign-in near the top"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:904
+msgid "SureCart centres the sign-in box in the whole window, which leaves a lot of space above it. This places it near the top instead."
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:908
+msgid "Logo"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:910
+msgid "Shown on the login page and at the top of the account sidebar, linked to your home page. Choose an image from the Media Library: PNG, JPG, WebP or SVG (SVG needs a plugin that allows SVG uploads). A transparent background works best."
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:913
+msgid "Logo width"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:915
+msgid "From 40px to 400px. Empty uses 160px."
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:922
+msgid "Cards & rows"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:923
+msgid "Card border"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:924
+msgid "Card radius"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:926
+msgid "Card shadow"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:930
+msgid "None"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:931
+msgid "Subtle"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:932
+msgid "Elevated"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:938
+msgid "Row divider"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:939
+msgid "Row hover"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:942
+msgid "Status badges"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:942
+msgid "The small labels on orders and subscriptions. Empty keeps SureCart's own colours."
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:943
+msgid "Paid or active · background"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:944
+msgid "Paid or active · text"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:945
+msgid "Pending · background"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:945
+msgid "Processing orders and past-due subscriptions. Also recolours other warning messages on the account pages."
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:946
+msgid "Pending · text"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:947
+msgid "Refunded or failed · background"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:947
+msgid "Refunded, failed and canceled labels share one style in SureCart. Also recolours error messages on the account pages."
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:948
+msgid "Refunded or failed · text"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:951
+msgid "Navigation"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:952
+msgid "Active item background"
+msgstr ""
+
+#: includes/class-nahnu-sct-admin.php:953
+msgid "Active item text"
+msgstr ""
+
+#: includes/class-nahnu-sct-avatar.php:278
+msgid "Default profile photo"
+msgstr ""
+
+#: includes/class-nahnu-sct-avatar.php:279
+msgid "Shown on the account dashboard and customer menus instead of the customer's Gravatar or initial."
+msgstr ""
+
+#: includes/class-nahnu-sct-avatar.php:285
+msgid "Custom image"
+msgstr ""
+
+#: includes/class-nahnu-sct-avatar.php:286
+msgid "Upload a new image or pick one from your Media Library. PNG, JPG or WebP, square, 200×200px or larger."
+msgstr ""
+
+#: includes/class-nahnu-sct-avatar.php:299
+msgid "Change photo"
+msgstr ""
+
+#: includes/class-nahnu-sct-avatar.php:299
+msgid "Upload or choose photo"
+msgstr ""
+
+#: includes/class-nahnu-sct-avatar.php:311
+msgid "Or a preset"
+msgstr ""
+
+#: includes/class-nahnu-sct-avatar.php:312
+msgid "Simple neutral silhouettes."
+msgstr ""
+
+#: includes/class-nahnu-sct-avatar.php:329
+msgid "When to use it"
+msgstr ""
+
+#: includes/class-nahnu-sct-avatar.php:330
+msgid "Choose whether the photo replaces every Gravatar or only fills in when the customer has none."
+msgstr ""
+
+#: includes/class-nahnu-sct-avatar.php:334
+msgid "Always (replace Gravatars)"
+msgstr ""
+
+#: includes/class-nahnu-sct-avatar.php:335
+msgid "Only when the customer has no Gravatar"
+msgstr ""
+
+#: includes/class-nahnu-sct-avatar.php:342
+msgid "Shape"
+msgstr ""
+
+#: includes/class-nahnu-sct-avatar.php:343
+msgid "The shape of every profile photo on the account pages."
+msgstr ""
+
+#: includes/class-nahnu-sct-avatar.php:347
+msgid "Circle"
+msgstr ""
+
+#: includes/class-nahnu-sct-avatar.php:348
+msgid "Rounded square"
+msgstr ""
+
+#: includes/class-nahnu-sct-avatar.php:349
+msgid "Square"
+msgstr ""
+
+#: includes/class-nahnu-sct-avatar.php:357
+msgid "Leave empty to keep the size SureCart uses (34px on the dashboard)."
+msgstr ""
+
+#: includes/class-nahnu-sct-avatar.php:367
+msgid "Uploaded photos are added to your Media Library. On the front end the image replaces the Gravatar or initial, or only fills in when there is no Gravatar if you choose that above. It is never used in comments or wp-admin. The no-Gravatar option needs a site that is reachable from the internet, because Gravatar fetches the image itself. If the dashboard still shows an old photo after saving, clear any page cache."
+msgstr ""
+
+#: includes/class-nahnu-sct-login.php:95
+msgid "Email address"
+msgstr ""
+
+#: includes/class-nahnu-sct-login.php:117
+msgid "There is no account with that email address."
+msgstr ""
+
+#: includes/class-nahnu-sct-settings.php:481
+msgid "Orders"
+msgstr ""
+
+#: includes/class-nahnu-sct-settings.php:482
+msgid "Invoices"
+msgstr ""
+
+#: includes/class-nahnu-sct-settings.php:483
+msgid "Plans"
+msgstr ""
+
+#: includes/class-nahnu-sct-settings.php:484
+msgid "Downloads"
+msgstr ""
+
+#: includes/class-nahnu-sct-settings.php:485
+msgid "Saved"
+msgstr ""
+
+#: includes/class-nahnu-sct-settings.php:499
+msgid "Licenses"
+msgstr ""
+
+#: includes/class-nahnu-sct-settings.php:500
+msgid "Payment history"
+msgstr ""
+
+#: includes/class-nahnu-sct-settings.php:501
+msgid "Account details"
+msgstr ""
+
+#: includes/class-nahnu-sct-settings.php:502
+msgid "Billing details"
+msgstr ""
+
+#: includes/class-nahnu-sct-tools.php:236
+msgid "Give the preset a name."
+msgstr ""
+
+#: includes/class-nahnu-sct-tools.php:240
+msgid "You can keep up to 12 presets. Delete one first."
+msgstr ""
+
+#: includes/class-nahnu-sct-tools.php:265
+msgid "That preset could not be renamed."
+msgstr ""
+
+#: includes/class-nahnu-sct-tools.php:446
+msgid "Unsaved changes"
+msgstr ""
+
+#: includes/class-nahnu-sct-tools.php:447
+msgid "Rename"
+msgstr ""
+
+#: includes/class-nahnu-sct-tools.php:448
+msgid "Delete"
+msgstr ""
+
+#: includes/class-nahnu-sct-tools.php:449
+msgid "New name for this preset:"
+msgstr ""
+
+#: includes/class-nahnu-sct-tools.php:450
+msgid "Delete this preset?"
+msgstr ""
+
+#: includes/class-nahnu-sct-tools.php:451
+msgid "No saved presets yet. Set things up, then save them here."
+msgstr ""
+
+#: includes/class-nahnu-sct-tools.php:452
+msgid "That did not work. Please try again."
+msgstr ""
+
+#: includes/class-nahnu-sct-tools.php:483
+msgid "Start from a preset, or move your settings between sites."
+msgstr ""
+
+#: includes/class-nahnu-sct-tools.php:487
+msgid "Settings imported and saved."
+msgstr ""
+
+#: includes/class-nahnu-sct-tools.php:489
+msgid "That file did not contain valid theme settings."
+msgstr ""
+
+#: includes/class-nahnu-sct-tools.php:494
+msgid "Presets"
+msgstr ""
+
+#: includes/class-nahnu-sct-tools.php:495
+msgid "Fills every setting from a starting point. The preview updates at once; nothing is saved until you click Save changes."
+msgstr ""
+
+#: includes/class-nahnu-sct-tools.php:514
+msgid "Your presets"
+msgstr ""
+
+#: includes/class-nahnu-sct-tools.php:515
+msgid "Save the settings you have on screen (even unsaved ones) under a name, then apply, rename or delete them later. Up to 12. A chosen profile photo is not included."
+msgstr ""
+
+#: includes/class-nahnu-sct-tools.php:519
+msgid "Preset name"
+msgstr ""
+
+#: includes/class-nahnu-sct-tools.php:520
+msgid "Save current settings as preset"
+msgstr ""
+
+#: includes/class-nahnu-sct-tools.php:527
+msgid "Export"
+msgstr ""
+
+#: includes/class-nahnu-sct-tools.php:528
+msgid "Download the saved settings as JSON to reuse on another site. A Media Library avatar is site-specific and is not included; a preset avatar is."
+msgstr ""
+
+#: includes/class-nahnu-sct-tools.php:533
+msgid "Download settings JSON"
+msgstr ""
+
+#: includes/class-nahnu-sct-tools.php:548
+msgid "Import"
+msgstr ""
+
+#: includes/class-nahnu-sct-tools.php:549
+msgid "Upload a JSON file exported from this plugin, or paste its contents. Importing saves immediately and replaces the matching settings."
+msgstr ""
+
+#: includes/class-nahnu-sct-tools.php:557
+msgid "Choose JSON file"
+msgstr ""
+
+#: includes/class-nahnu-sct-tools.php:560
+msgid "No file chosen"
+msgstr ""
+
+#: includes/class-nahnu-sct-tools.php:564
+msgid "Import and overwrite the current settings?"
+msgstr ""
+
+#: includes/class-nahnu-sct-tools.php:565
+msgid "Import & save"
+msgstr ""
+

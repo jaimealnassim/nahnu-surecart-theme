@@ -14,12 +14,21 @@ class Nahnu_SCT_Tools {
 
 	const NONCE = 'nahnu_sct_tools';
 
+	/** Option that stores the owner's saved presets. */
+	const USER_PRESETS_OPTION = 'nahnu_sct_user_presets';
+
+	/** Most presets a site may save. */
+	const USER_PRESETS_MAX = 12;
+
 	/**
 	 * Register the AJAX and admin-post handlers.
 	 */
 	public function __construct() {
 		add_action( 'wp_ajax_nahnu_sct_preview_css', array( $this, 'ajax_preview_css' ) );
 		add_action( 'wp_ajax_nahnu_sct_export', array( $this, 'ajax_export' ) );
+		add_action( 'wp_ajax_nahnu_sct_preset_save', array( $this, 'ajax_preset_save' ) );
+		add_action( 'wp_ajax_nahnu_sct_preset_rename', array( $this, 'ajax_preset_rename' ) );
+		add_action( 'wp_ajax_nahnu_sct_preset_delete', array( $this, 'ajax_preset_delete' ) );
 		add_action( 'admin_post_nahnu_sct_import', array( $this, 'handle_import' ) );
 	}
 
@@ -99,6 +108,39 @@ class Nahnu_SCT_Tools {
 					'tab_active_color'      => '#ffffff',
 				),
 			),
+			'midnight' => array(
+				'label'    => 'Midnight',
+				'tagline'  => 'A dark theme: light accent, dark surfaces, readable text.',
+				'swatches' => array( '#a78bfa', '#16181d', '#2a2d34' ),
+				'values'   => array(
+					'accent_color'          => '#a78bfa',
+					'color_surface'         => '#16181d',
+					'color_text'            => '#e8eaed',
+					'color_muted'           => '#9aa0a6',
+					'cart_border_color'     => '#2a2d34',
+					'input_border_color'    => '#343842',
+					'input_border_hover'    => '#4a4f5a',
+					'input_bg'              => '#1e2128',
+					'input_color'           => '#e8eaed',
+					'input_placeholder'     => '#6b7280',
+					'input_label_color'     => '#c4c8cf',
+					'dashboard_bg'          => '#0f1115',
+					'dashboard_sidebar_bg'  => '#16181d',
+					'dashboard_card_border' => '#2a2d34',
+					'dashboard_row_hover'   => '#1d2027',
+					'dashboard_row_border'  => '#2a2d34',
+					'tab_active_bg'         => '#23262e',
+					'tab_active_color'      => '#ffffff',
+					'summary_bg'            => '#1b1e25',
+					'summary_radius'        => '12px',
+					'badge_paid_bg'         => '#12331f',
+					'badge_paid_text'       => '#86efac',
+					'badge_pending_bg'      => '#3a2a0b',
+					'badge_pending_text'    => '#fcd34d',
+					'badge_refunded_bg'     => '#3b1417',
+					'badge_refunded_text'   => '#fca5a5',
+				),
+			),
 			'sage'     => array(
 				'label'    => 'Sage',
 				'tagline'  => 'Calm green accent on off-white, for wellness and fitness brands.',
@@ -125,6 +167,136 @@ class Nahnu_SCT_Tools {
 				),
 			),
 		);
+	}
+
+	// ── Your own presets ─────────────────────────────────────────────────────
+
+	/**
+	 * The saved presets, as id => array( name, values ). Every value set is
+	 * re-sanitised on the way out, so a tampered option cannot reach the form.
+	 *
+	 * @return array<string, array{name: string, values: array}>
+	 */
+	public static function user_presets(): array {
+		$stored = get_option( self::USER_PRESETS_OPTION, array() );
+		$out    = array();
+		if ( ! is_array( $stored ) ) {
+			return $out;
+		}
+		foreach ( $stored as $id => $preset ) {
+			$id = sanitize_key( (string) $id );
+			if ( '' === $id || ! is_array( $preset ) || ! isset( $preset['name'], $preset['values'] ) || ! is_array( $preset['values'] ) ) {
+				continue;
+			}
+			$out[ $id ] = array(
+				'name'   => sanitize_text_field( (string) $preset['name'] ),
+				'values' => self::strip_site_specific( Nahnu_SCT_Settings::sanitize( $preset['values'], array() ) ),
+			);
+		}
+		return $out;
+	}
+
+	/**
+	 * Remove the keys that belong to one site (the chosen photo and the side menu).
+	 *
+	 * @param array $values Sanitised settings.
+	 */
+	private static function strip_site_specific( array $values ): array {
+		unset( $values['default_avatar_id'], $values['default_avatar_preset'], $values['dash_menu'], $values['login_logo_id'], $values['login_logo_trim'] );
+		return $values;
+	}
+
+	/**
+	 * Clean a preset name: plain text, 1 to 40 characters.
+	 *
+	 * @param mixed $name Raw name.
+	 */
+	private static function clean_name( $name ): string {
+		$name = sanitize_text_field( (string) $name );
+		return function_exists( 'mb_substr' ) ? mb_substr( $name, 0, 40 ) : substr( $name, 0, 40 );
+	}
+
+	/**
+	 * Shared permission check (the nonce is verified in each handler) for the preset endpoints.
+	 */
+	private function preset_guard(): void {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error( 'Permissions.' );
+		}
+	}
+
+	/**
+	 * AJAX: save the form's current values as a new preset.
+	 */
+	public function ajax_preset_save(): void {
+		check_ajax_referer( self::NONCE, 'nonce' );
+		$this->preset_guard();
+		$name = self::clean_name( sanitize_text_field( wp_unslash( $_POST['name'] ?? '' ) ) );
+		if ( '' === $name ) {
+			wp_send_json_error( __( 'Give the preset a name.', 'nahnu-surecart-theme' ) );
+		}
+		$all = self::user_presets();
+		if ( count( $all ) >= self::USER_PRESETS_MAX ) {
+			wp_send_json_error( __( 'You can keep up to 12 presets. Delete one first.', 'nahnu-surecart-theme' ) );
+		}
+		$raw = array();
+		if ( isset( $_POST['settings'] ) && is_array( $_POST['settings'] ) ) {
+			$raw = map_deep( wp_unslash( $_POST['settings'] ), 'sanitize_text_field' ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- map_deep() sanitizes every leaf.
+		}
+		$id         = 'p' . strtolower( wp_generate_password( 8, false ) );
+		$all[ $id ] = array(
+			'name'   => $name,
+			'values' => self::strip_site_specific( Nahnu_SCT_Settings::sanitize( $raw, array() ) ),
+		);
+		update_option( self::USER_PRESETS_OPTION, $all, false );
+		wp_send_json_success( array( 'presets' => self::user_presets_for_js() ) );
+	}
+
+	/**
+	 * AJAX: rename a preset.
+	 */
+	public function ajax_preset_rename(): void {
+		check_ajax_referer( self::NONCE, 'nonce' );
+		$this->preset_guard();
+		$id   = sanitize_key( wp_unslash( $_POST['id'] ?? '' ) );
+		$name = self::clean_name( sanitize_text_field( wp_unslash( $_POST['name'] ?? '' ) ) );
+		$all  = self::user_presets();
+		if ( '' === $name || ! isset( $all[ $id ] ) ) {
+			wp_send_json_error( __( 'That preset could not be renamed.', 'nahnu-surecart-theme' ) );
+		}
+		$all[ $id ]['name'] = $name;
+		update_option( self::USER_PRESETS_OPTION, $all, false );
+		wp_send_json_success( array( 'presets' => self::user_presets_for_js() ) );
+	}
+
+	/**
+	 * AJAX: delete a preset.
+	 */
+	public function ajax_preset_delete(): void {
+		check_ajax_referer( self::NONCE, 'nonce' );
+		$this->preset_guard();
+		$id  = sanitize_key( wp_unslash( $_POST['id'] ?? '' ) );
+		$all = self::user_presets();
+		unset( $all[ $id ] );
+		update_option( self::USER_PRESETS_OPTION, $all, false );
+		wp_send_json_success( array( 'presets' => self::user_presets_for_js() ) );
+	}
+
+	/**
+	 * Saved presets shaped for admin.js: id => { name, values } where values
+	 * is a complete settings set so applying one fills every field.
+	 *
+	 * @return array<string, array{name: string, values: array}>
+	 */
+	public static function user_presets_for_js(): array {
+		$out = array();
+		foreach ( self::user_presets() as $id => $p ) {
+			$out[ $id ] = array(
+				'name'   => $p['name'],
+				'values' => array_merge( Nahnu_SCT_Settings::defaults(), $p['values'] ),
+			);
+		}
+		return $out;
 	}
 
 	// ── AJAX: live preview ───────────────────────────────────────────────────
@@ -155,7 +327,6 @@ class Nahnu_SCT_Tools {
 	 * AJAX: return the portable settings as JSON for download.
 	 */
 	public function ajax_export(): void {
-		check_ajax_referer( self::NONCE, 'nonce' );
 		if ( ! current_user_can( 'manage_options' ) ) {
 			wp_send_json_error( 'Permissions.' );
 		}
@@ -217,7 +388,7 @@ class Nahnu_SCT_Tools {
 		$raw     = array_intersect_key( $incoming, $allowed );
 
 		// Booleans arrive as true/false in JSON; sanitize() treats "" as off.
-		foreach ( array( 'bubble_enabled', 'show_qty_controls', 'show_coupon' ) as $b ) {
+		foreach ( array( 'bubble_enabled', 'show_qty_controls', 'show_coupon', 'show_save_later', 'wpsc_use_brand', 'login_email_only', 'login_compact', 'mobile_hide_back' ) as $b ) {
 			if ( array_key_exists( $b, $raw ) ) {
 				$raw[ $b ] = $raw[ $b ] ? '1' : '';
 			}
@@ -267,11 +438,18 @@ class Nahnu_SCT_Tools {
 			$presets[ $key ] = array_merge( Nahnu_SCT_Settings::defaults(), $p['values'] );
 		}
 		return array(
-			'nonce'   => wp_create_nonce( self::NONCE ),
-			'ajaxUrl' => admin_url( 'admin-ajax.php' ),
-			'presets' => $presets,
-			'i18n'    => array(
-				'unsaved' => __( 'Unsaved changes', 'nahnu-surecart-theme' ),
+			'nonce'       => wp_create_nonce( self::NONCE ),
+			'ajaxUrl'     => admin_url( 'admin-ajax.php' ),
+			'presets'     => $presets,
+			'userPresets' => self::user_presets_for_js(),
+			'i18n'        => array(
+				'unsaved'    => __( 'Unsaved changes', 'nahnu-surecart-theme' ),
+				'rename'     => __( 'Rename', 'nahnu-surecart-theme' ),
+				'delete'     => __( 'Delete', 'nahnu-surecart-theme' ),
+				'renameTo'   => __( 'New name for this preset:', 'nahnu-surecart-theme' ),
+				'confirmDel' => __( 'Delete this preset?', 'nahnu-surecart-theme' ),
+				'noPresets'  => __( 'No saved presets yet. Set things up, then save them here.', 'nahnu-surecart-theme' ),
+				'failed'     => __( 'That did not work. Please try again.', 'nahnu-surecart-theme' ),
 			),
 		);
 	}
@@ -328,6 +506,19 @@ class Nahnu_SCT_Tools {
 						<div class="nst-preset-tagline"><?php echo esc_html( $p['tagline'] ); ?></div>
 					</div>
 				<?php endforeach; ?>
+			</div>
+		</section>
+
+		<section class="nst-section" id="nst-user-presets-section">
+			<header class="nst-section-head">
+				<h2><?php esc_html_e( 'Your presets', 'nahnu-surecart-theme' ); ?></h2>
+				<p><?php esc_html_e( 'Save the settings you have on screen (even unsaved ones) under a name, then apply, rename or delete them later. Up to 12. A chosen profile photo is not included.', 'nahnu-surecart-theme' ); ?></p>
+			</header>
+			<div class="nst-userpresets" id="nst-user-presets" aria-live="polite"></div>
+			<div class="nst-savepreset">
+				<input type="text" id="nst-preset-name" class="nst-input" maxlength="40" placeholder="<?php esc_attr_e( 'Preset name', 'nahnu-surecart-theme' ); ?>" aria-label="<?php esc_attr_e( 'Preset name', 'nahnu-surecart-theme' ); ?>">
+				<div id="nst-preset-save" class="nst-av-btn" role="button" tabindex="0"><?php esc_html_e( 'Save current settings as preset', 'nahnu-surecart-theme' ); ?></div>
+				<span id="nst-preset-msg" class="nst-avatar-msg" hidden></span>
 			</div>
 		</section>
 
