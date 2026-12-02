@@ -15,8 +15,10 @@ Style the SureCart **mini cart**, **checkout** and **customer account dashboard*
 - **Buttons and badges.** Style the Pay and Checkout buttons (radius, hover colour, weight, case) and the paid, pending and refunded status badges.
 - **Dark theme and palette.** Surface, body text and muted text colours, plus a Midnight preset.
 - **Your own presets.** Save the current settings under a name, then apply, rename or delete them.
+- **Email-only login.** The SureCart login field says "Email address" instead of "Username or Email Address" (on by default, Account tab).
+- **Store logo.** Show your logo on the SureCart login page and at the top of the account sidebar, linked to your home page.
 - **WP Smart Consent.** An Integrations tab makes the opt-in checkmark at checkout use your brand colour (WP Smart Consent 1.5.5 and newer).
-- **Dashboard side menu.** Rename, hide and reorder the menu items, or add your own links (SureCart 4.10 and newer).
+- **Dashboard side menu.** Rename, hide and reorder the menu items, add Licenses, Payment history, Account details and Billing details, or add your own links (SureCart 4.10 and newer).
 - **Contrast check.** A notice appears if the accent colour makes button text hard to read.
 - **Phone and RTL preview.** Switch the live preview to phone width, or to right-to-left.
 - **Light.** One small inline stylesheet on the front end. No front-end JavaScript, no external requests, no cookies.

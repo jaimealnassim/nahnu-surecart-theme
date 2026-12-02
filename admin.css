@@ -534,3 +534,9 @@
 .nst-status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--nst-line-2); }
 .nst-status--on { color: var(--nst-ok); }
 .nst-status--on::before { background: var(--nst-ok); }
+
+/* Login logo picker */
+.nst-logo-pick { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.nst-logo-thumb { display: inline-flex; align-items: center; justify-content: center; height: 40px; min-width: 40px; max-width: 120px; padding: 4px 8px; border: 1px solid var(--nst-line); border-radius: 8px; background: #fff; }
+.nst-logo-thumb[hidden], .nst-logo-pick [hidden] { display: none; }
+.nst-logo-thumb img { max-height: 32px; max-width: 104px; width: auto; height: auto; display: block; }

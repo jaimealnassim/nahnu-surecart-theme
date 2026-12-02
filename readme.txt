@@ -5,7 +5,7 @@ Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 8.0
 Requires Plugins: surecart
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -155,6 +155,12 @@ This plugin does not collect, store or transmit any personal data, and it does n
 
 == Changelog ==
 
+= 1.1.1 =
+* New: email-only login. The SureCart login field now says "Email address" instead of "Username or Email Address", like a store, and the "no account" message matches. On by default; switch it off on the Account tab under Login screen. Only the wording changes
+* New: store logo. Choose an image from the Media Library on the Account tab and it is shown on the SureCart login page and at the top of the account sidebar, linked to your home page, with a width setting. On SureCart's dashboard template it fills the home links SureCart already has there. PNG, JPG, WebP and SVG logos work (SVG uploads need a plugin that allows them). Empty space around the artwork inside the file is cropped away automatically
+* New: more side menu items. Licenses, Payment history, Account details and Billing details are SureCart dashboard pages that SureCart does not put in the menu itself; tick Show in the side menu editor to add them
+* New: phone header and sign-in layout. On phones the Back Home link is hidden so the top shows just the logo and the menu button, and the sign-in box sits near the top of the page instead of the middle of the window. Both are on by default and can be switched off on the Account tab
+
 = 1.1.0 =
 * New: right-to-left preview switch. SureCart already moves the drawer and the floating bubble on right-to-left sites; the preview now shows it, and the plugin's own styles were checked to work in both directions
 * New: text and surface colours (surface, body text, muted text) for the cart, checkout and dashboard, which allows a dark theme. A dark Midnight preset is included
@@ -204,6 +210,9 @@ This plugin does not collect, store or transmit any personal data, and it does n
 * Default profile photo (experimental) and 6 built-in preset avatars
 
 == Upgrade Notice ==
+
+= 1.1.1 =
+The SureCart login field now says "Email address" by default. Switch it off on the Account tab if you want the old wording back. You can also add your logo to the login page and the account sidebar, and add Licenses and other SureCart pages to the side menu.
 
 = 1.1.0 =
 Adds a right-to-left preview, text and surface colours with a dark preset, heading font and base size, checkout layout options, cart details and your own saved presets and a dashboard side menu editor and a WP Smart Consent integration. Existing settings are unchanged.

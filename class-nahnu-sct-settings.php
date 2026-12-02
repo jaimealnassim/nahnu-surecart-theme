@@ -119,6 +119,12 @@ class Nahnu_SCT_Settings {
 			'show_save_later'       => true,
 			'dash_menu'             => array(),
 			'wpsc_use_brand'        => false,
+			'login_email_only'      => true,
+			'login_compact'         => true,
+			'mobile_hide_back'      => true,
+			'login_logo_id'         => 0,    // Media Library image above the login form; 0 = none.
+			'login_logo_width'      => '',   // Empty = 160px.
+			'login_logo_trim'       => '',   // Visible part of the logo, measured in the admin: "x y w h ratio".
 		);
 	}
 
@@ -291,7 +297,7 @@ class Nahnu_SCT_Settings {
 		$clean['avatar_mode']   = 'no_gravatar' === ( $raw['avatar_mode'] ?? '' ) ? 'no_gravatar' : 'always';
 
 		// Bool toggles.
-		foreach ( array( 'bubble_enabled', 'show_qty_controls', 'show_coupon', 'show_save_later', 'wpsc_use_brand' ) as $key ) {
+		foreach ( array( 'bubble_enabled', 'show_qty_controls', 'show_coupon', 'show_save_later', 'wpsc_use_brand', 'login_email_only', 'login_compact', 'mobile_hide_back' ) as $key ) {
 			$clean[ $key ] = ! empty( $raw[ $key ] );
 		}
 
@@ -319,7 +325,126 @@ class Nahnu_SCT_Settings {
 			$clean['dash_menu'] = self::sanitize_menu( $existing['dash_menu'] ?? array() );
 		}
 
+		// Login logo: an image from the Media Library. Absent from the input (a preset or an import) keeps what is stored.
+		$logo_id                   = array_key_exists( 'login_logo_id', $raw ) ? absint( $raw['login_logo_id'] ) : absint( $existing['login_logo_id'] ?? 0 );
+		$clean['login_logo_id']    = ( $logo_id && self::is_logo_file( $logo_id ) ) ? $logo_id : 0;
+		$val                       = sanitize_text_field( (string) ( $raw['login_logo_width'] ?? '' ) );
+		$val                       = preg_match( '/^\d{2,3}$/', $val ) ? $val . 'px' : $val;
+		$clean['login_logo_width'] = ( preg_match( '/^(\d{2,3})px$/', $val, $m ) && (int) $m[1] >= 40 && (int) $m[1] <= 400 ) ? $val : '';
+		$trim                      = array_key_exists( 'login_logo_trim', $raw ) ? (string) $raw['login_logo_trim'] : (string) ( $existing['login_logo_trim'] ?? '' );
+		$clean['login_logo_trim']  = $clean['login_logo_id'] ? self::sanitize_trim( sanitize_text_field( $trim ) ) : '';
+
 		return $clean;
+	}
+
+	/**
+	 * Validate the measured visible part of the logo: "x y w h ratio".
+	 *
+	 * X, y, w and h are fractions of the image (0 to 1); ratio is the image's
+	 * width divided by its height. Anything else gives '' (show the whole image).
+	 *
+	 * @param string $trim Raw value.
+	 */
+	public static function sanitize_trim( string $trim ): string {
+		$parts = preg_split( '/\s+/', trim( $trim ) );
+		if ( ! is_array( $parts ) || 5 !== count( $parts ) ) {
+			return '';
+		}
+		foreach ( $parts as $part ) {
+			if ( ! is_numeric( $part ) ) {
+				return '';
+			}
+		}
+		list( $x, $y, $w, $h, $r ) = array_map( 'floatval', $parts );
+		if ( $x < 0 || $y < 0 || $w <= 0.01 || $h <= 0.01 || $x + $w > 1.0001 || $y + $h > 1.0001 || $r < 0.02 || $r > 50 ) {
+			return '';
+		}
+		return implode( ' ', array_map( fn( $n ) => rtrim( rtrim( number_format( $n, 4, '.', '' ), '0' ), '.' ), array( $x, $y, $w, $h, $r ) ) );
+	}
+
+	/**
+	 * Whether an attachment can be the logo: any Media Library image, SVG included.
+	 *
+	 * WordPress does not count SVG as an image (and only accepts SVG uploads when
+	 * a plugin allows them), so SVG is checked by its file type.
+	 *
+	 * @param int $id Attachment ID.
+	 */
+	public static function is_logo_file( int $id ): bool {
+		return wp_attachment_is_image( $id ) || 'image/svg+xml' === get_post_mime_type( $id );
+	}
+
+	/**
+	 * The logo's address and size, or null.
+	 *
+	 * SVG files have no stored size in WordPress unless an SVG plugin adds one,
+	 * so the size is read from the file's own width, height or viewBox.
+	 *
+	 * @param int $id Attachment ID.
+	 * @return array{url:string,width:int,height:int,svg:bool}|null
+	 */
+	public static function logo_image( int $id ): ?array {
+		if ( ! $id || ! self::is_logo_file( $id ) ) {
+			return null;
+		}
+		if ( 'image/svg+xml' !== get_post_mime_type( $id ) ) {
+			$src = wp_get_attachment_image_src( $id, 'full' );
+			if ( ! $src || empty( $src[1] ) || empty( $src[2] ) ) {
+				return null;
+			}
+			return array(
+				'url'    => (string) $src[0],
+				'width'  => (int) $src[1],
+				'height' => (int) $src[2],
+				'svg'    => false,
+			);
+		}
+
+		$url = (string) wp_get_attachment_url( $id );
+		if ( '' === $url ) {
+			return null;
+		}
+		$meta = wp_get_attachment_metadata( $id );
+		$w    = is_array( $meta ) && ! empty( $meta['width'] ) ? (float) $meta['width'] : 0;
+		$h    = is_array( $meta ) && ! empty( $meta['height'] ) ? (float) $meta['height'] : 0;
+		if ( ! $w || ! $h ) {
+			list( $w, $h ) = self::svg_size( (string) get_attached_file( $id ) );
+		}
+		if ( ! $w || ! $h ) {
+			// Size unknown: assume a square so the logo still shows.
+			$w = 1;
+			$h = 1;
+		}
+		// Whole numbers that keep the shape (for aspect-ratio and the img tag).
+		$scale = 1000 / max( $w, $h );
+		return array(
+			'url'    => $url,
+			'width'  => max( 1, (int) round( $w * $scale ) ),
+			'height' => max( 1, (int) round( $h * $scale ) ),
+			'svg'    => true,
+		);
+	}
+
+	/**
+	 * Read the width and height of an SVG file from its root tag.
+	 *
+	 * @param string $file Path to the file.
+	 * @return array{0:float,1:float}
+	 */
+	private static function svg_size( string $file ): array {
+		if ( '' === $file || ! is_readable( $file ) ) {
+			return array( 0, 0 );
+		}
+		$head = (string) file_get_contents( $file, false, null, 0, 4096 ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Reads the start of a local Media Library file.
+		if ( ! preg_match( '/<svg\b[^>]*>/i', $head, $tag ) ) {
+			return array( 0, 0 );
+		}
+		if ( preg_match( '/\sviewBox\s*=\s*["\']\s*[-\d.]+[\s,]+[-\d.]+[\s,]+([\d.]+)[\s,]+([\d.]+)/i', $tag[0], $vb ) ) {
+			return array( (float) $vb[1], (float) $vb[2] );
+		}
+		$w = preg_match( '/\swidth\s*=\s*["\']\s*([\d.]+)(px)?\s*["\']/i', $tag[0], $mw ) ? (float) $mw[1] : 0;
+		$h = preg_match( '/\sheight\s*=\s*["\']\s*([\d.]+)(px)?\s*["\']/i', $tag[0], $mh ) ? (float) $mh[1] : 0;
+		return array( $w, $h );
 	}
 
 	/**
@@ -362,6 +487,36 @@ class Nahnu_SCT_Settings {
 	}
 
 	/**
+	 * Other SureCart dashboard pages that SureCart can show but does not put in
+	 * the side menu itself. Off until switched on in the side-menu editor.
+	 *
+	 * Key => array( default label, icon, SureCart model, SureCart action ).
+	 *
+	 * @return array<string,array{0:string,1:string,2:string,3:string}>
+	 */
+	public static function menu_extra_items(): array {
+		return array(
+			'licenses'     => array( __( 'Licenses', 'nahnu-surecart-theme' ), 'key', 'license', 'index' ),
+			'payments'     => array( __( 'Payment history', 'nahnu-surecart-theme' ), 'dollar-sign', 'charge', 'index' ),
+			'account_info' => array( __( 'Account details', 'nahnu-surecart-theme' ), 'user', 'user', 'edit' ),
+			'billing_info' => array( __( 'Billing details', 'nahnu-surecart-theme' ), 'credit-card', 'customer', 'show' ),
+		);
+	}
+
+	/**
+	 * Every built-in menu item, SureCart's own then the extra pages: key => default label.
+	 *
+	 * @return array<string,string>
+	 */
+	public static function menu_builtin_items(): array {
+		$items = self::menu_default_items();
+		foreach ( self::menu_extra_items() as $key => $extra ) {
+			$items[ $key ] = $extra[0];
+		}
+		return $items;
+	}
+
+	/**
 	 * Icons a custom menu link may use (all exist in SureCart's own icon set).
 	 *
 	 * @return string[]
@@ -383,7 +538,7 @@ class Nahnu_SCT_Settings {
 		if ( ! is_array( $raw ) ) {
 			return array();
 		}
-		$defaults = self::menu_default_items();
+		$defaults = self::menu_builtin_items();
 		$icons    = self::menu_icons();
 		$out      = array();
 		$seen     = array();

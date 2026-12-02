@@ -652,7 +652,14 @@
 		var frag = doc.createDocumentFragment();
 		var NS = 'http://www.w3.org/2000/svg';
 
-		function make( label, svgSource ) {
+		// Feather icon paths for the extra SureCart pages (same icons SureCart uses).
+		var extraIcons = {
+			licenses: 'M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.78 7.78 5.5 5.5 0 0 1 7.78-7.78zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4',
+			payments: 'M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6',
+			account_info: 'M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z',
+			billing_info: 'M1 4h22v16H1zM1 10h22'
+		};
+		function make( label, svgSource, iconPath ) {
 			var a = doc.createElement( 'a' );
 			a.className = 'tab';
 			a.href = '#';
@@ -664,7 +671,7 @@
 				svg.setAttribute( 'stroke', 'currentColor' );
 				svg.setAttribute( 'stroke-width', '2' );
 				var path = doc.createElementNS( NS, 'path' );
-				path.setAttribute( 'd', 'M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71' );
+				path.setAttribute( 'd', iconPath || 'M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71' );
 				svg.appendChild( path );
 			}
 			a.appendChild( svg );
@@ -684,7 +691,11 @@
 				return;
 			}
 			var base = originals[ key ];
-			if ( ! base ) return; // not part of the sample sidebar
+			if ( ! base ) {
+				// Extra SureCart pages have no sample tab: draw a plain one.
+				if ( row.getAttribute( 'data-extra' ) ) frag.appendChild( make( label || row.getAttribute( 'data-extra' ), null, extraIcons[ key ] ) );
+				return;
+			}
 			var node = base.cloneNode( true );
 			if ( label ) {
 				var svg = node.querySelector( 'svg' );
@@ -811,4 +822,98 @@
 	toggle.addEventListener( 'change', sync );
 	frame.addEventListener( 'load', sync );
 	if ( frame.contentDocument && frame.contentDocument.readyState === 'complete' ) sync();
+} )();
+
+/* Login logo: pick from the Media Library into a hidden field, saved with the form. */
+( function() {
+	var choose = document.getElementById( 'nst-logo-choose' );
+	var remove = document.getElementById( 'nst-logo-remove' );
+	var field  = document.getElementById( 'login_logo_id' );
+	if ( ! choose || ! field ) return;
+	var box   = choose.parentNode;
+	var thumb = box.querySelector( '.nst-logo-thumb' );
+	var img   = thumb ? thumb.querySelector( 'img' ) : null;
+	var trim  = document.getElementById( 'login_logo_trim' );
+	var frame;
+	function changed() { field.dispatchEvent( new Event( 'change', { bubbles: true } ) ); }
+
+	/*
+	 * Find the visible part of the logo (pixels that are not transparent), so the
+	 * site can crop away empty space inside the file. Saved as "x y w h ratio":
+	 * fractions of the image, and the image's width / height. Needs the image on
+	 * this site (same origin); otherwise the whole image is used.
+	 */
+	function svgRatio( url ) {
+		return fetch( url, { credentials: 'same-origin' } ).then( function ( r ) { return r.text(); } ).then( function ( text ) {
+			var m = text.match( /<svg\b[^>]*\sviewBox\s*=\s*["']\s*[-\d.]+[\s,]+[-\d.]+[\s,]+([\d.]+)[\s,]+([\d.]+)/i );
+			if ( m && +m[1] > 0 && +m[2] > 0 ) return +m[1] / +m[2];
+			var w = text.match( /<svg\b[^>]*\swidth\s*=\s*["']\s*([\d.]+)/i ), h = text.match( /<svg\b[^>]*\sheight\s*=\s*["']\s*([\d.]+)/i );
+			return ( w && h && +w[1] > 0 && +h[1] > 0 ) ? +w[1] / +h[1] : 0;
+		} ).catch( function () { return 0; } );
+	}
+	function measure( url, isSvg ) {
+		if ( ! trim || ! url ) return Promise.resolve();
+		return ( isSvg ? svgRatio( url ) : Promise.resolve( 0 ) ).then( function ( ratio ) {
+			return new Promise( function ( resolve ) {
+				var im = new Image();
+				im.onload = function () {
+					try {
+						var r = ratio || ( im.naturalWidth && im.naturalHeight ? im.naturalWidth / im.naturalHeight : 1 );
+						var W = 600, H = Math.max( 1, Math.round( W / r ) );
+						if ( H > 1200 ) { H = 1200; W = Math.max( 1, Math.round( H * r ) ); }
+						var c = document.createElement( 'canvas' ); c.width = W; c.height = H;
+						var ctx = c.getContext( '2d' ); ctx.drawImage( im, 0, 0, W, H );
+						var d = ctx.getImageData( 0, 0, W, H ).data, x0 = W, y0 = H, x1 = -1, y1 = -1;
+						for ( var y = 0; y < H; y++ ) {
+							for ( var x = 0; x < W; x++ ) {
+								if ( d[ ( y * W + x ) * 4 + 3 ] > 10 ) {
+									if ( x < x0 ) x0 = x; if ( x > x1 ) x1 = x; if ( y < y0 ) y0 = y; if ( y > y1 ) y1 = y;
+								}
+							}
+						}
+						if ( x1 < 0 ) { trim.value = ''; resolve(); return; }
+						var pad = Math.round( Math.max( W, H ) * 0.01 );
+						x0 = Math.max( 0, x0 - pad ); y0 = Math.max( 0, y0 - pad ); x1 = Math.min( W - 1, x1 + pad ); y1 = Math.min( H - 1, y1 + pad );
+						var f = function ( n ) { return ( Math.round( n * 10000 ) / 10000 ).toString(); };
+						trim.value = [ f( x0 / W ), f( y0 / H ), f( ( x1 - x0 + 1 ) / W ), f( ( y1 - y0 + 1 ) / H ), f( W / H ) ].join( ' ' );
+					} catch ( e ) {
+						trim.value = ''; // Image from another site: show it whole.
+					}
+					resolve();
+				};
+				im.onerror = function () { trim.value = ''; resolve(); };
+				im.src = url;
+			} );
+		} );
+	}
+	// A logo saved before this existed: measure it once (Save to keep the result).
+	if ( trim && field.value && field.value !== '0' && ! trim.value && box.getAttribute( 'data-full' ) ) {
+		measure( box.getAttribute( 'data-full' ), box.getAttribute( 'data-svg' ) === '1' ).then( function () { if ( trim.value ) changed(); } );
+	}
+	choose.addEventListener( 'click', function() {
+		if ( typeof wp === 'undefined' || ! wp.media ) return;
+		if ( ! frame ) {
+			frame = wp.media( { title: choose.textContent, library: { type: 'image' }, multiple: false } );
+			frame.on( 'select', function() {
+				var att = frame.state().get( 'selection' ).first().toJSON();
+				var url = att.sizes ? ( att.sizes.medium || att.sizes.full || att ).url : att.url;
+				field.value = att.id;
+				if ( trim ) trim.value = '';
+				if ( img ) img.src = url;
+				if ( thumb ) thumb.hidden = false;
+				if ( remove ) remove.hidden = false;
+				measure( att.url, att.mime === 'image/svg+xml' || /\.svg(\?|$)/i.test( att.url ) ).then( changed );
+			} );
+		}
+		frame.open();
+	} );
+	if ( remove ) {
+		remove.addEventListener( 'click', function() {
+			field.value = '0';
+			if ( trim ) trim.value = '';
+			if ( thumb ) thumb.hidden = true;
+			remove.hidden = true;
+			changed();
+		} );
+	}
 } )();

@@ -203,7 +203,7 @@ $nahnu_sct_avatar_url = isset( $preview_avatar_url ) ? $preview_avatar_url : '';
 <div id="pv-dashboard" class="pv-view">
 <div class="page-template-template-surecart-dashboard has-columns">
 	<div class="dashboard-left">
-		<div class="pv-logo">YOUR STORE</div>
+		<div class="pv-logo sc-dashboard__logo"><a href="#">YOUR STORE</a></div>
 		<div>
 			<a class="tab tab--active" href="#" data-nst-key="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Dashboard</a>
 			<a class="tab" href="#" data-nst-key="subscriptions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>Subscriptions</a>

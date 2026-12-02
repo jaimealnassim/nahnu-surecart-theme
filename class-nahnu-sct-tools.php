@@ -202,7 +202,7 @@ class Nahnu_SCT_Tools {
 	 * @param array $values Sanitised settings.
 	 */
 	private static function strip_site_specific( array $values ): array {
-		unset( $values['default_avatar_id'], $values['default_avatar_preset'], $values['dash_menu'] );
+		unset( $values['default_avatar_id'], $values['default_avatar_preset'], $values['dash_menu'], $values['login_logo_id'], $values['login_logo_trim'] );
 		return $values;
 	}
 
@@ -388,7 +388,7 @@ class Nahnu_SCT_Tools {
 		$raw     = array_intersect_key( $incoming, $allowed );
 
 		// Booleans arrive as true/false in JSON; sanitize() treats "" as off.
-		foreach ( array( 'bubble_enabled', 'show_qty_controls', 'show_coupon', 'show_save_later', 'wpsc_use_brand' ) as $b ) {
+		foreach ( array( 'bubble_enabled', 'show_qty_controls', 'show_coupon', 'show_save_later', 'wpsc_use_brand', 'login_email_only', 'login_compact', 'mobile_hide_back' ) as $b ) {
 			if ( array_key_exists( $b, $raw ) ) {
 				$raw[ $b ] = $raw[ $b ] ? '1' : '';
 			}

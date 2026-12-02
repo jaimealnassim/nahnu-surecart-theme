@@ -70,6 +70,8 @@ class Nahnu_SCT_CSS_Builder {
 		$css .= $this->badges();
 		$css .= $this->avatar();
 		$css .= $this->integrations();
+		$css .= $this->login_logo();
+		$css .= $this->dashboard_layout();
 		return $css;
 	}
 
@@ -756,6 +758,74 @@ body.page-template-template-surecart-dashboard .sc-link-home:focus {
 			return '';
 		}
 		return "/* ── WP SMART CONSENT OPT-IN ── */\n.wpsc-surecart-optin input[type=\"checkbox\"] {\n  accent-color: " . $this->s['accent_color'] . ";\n}\n\n";
+	}
+
+	/**
+	 * Login logo: centred above SureCart's login card. The markup is added by
+	 * Nahnu_SCT_Login only when a logo is chosen.
+	 */
+	private function login_logo(): string {
+		if ( empty( $this->s['login_logo_id'] ) ) {
+			return '';
+		}
+		$logo = Nahnu_SCT_Settings::logo_image( (int) $this->s['login_logo_id'] );
+		if ( ! $logo ) {
+			return '';
+		}
+		$w   = '' !== $this->s['login_logo_width'] ? $this->s['login_logo_width'] : '160px';
+		$url = str_replace( array( '"', '\\', "\n", "\r" ), '', esc_url_raw( $logo['url'] ) );
+
+		// The logo is drawn as the background of a home link: SureCart's own links in its
+		// dashboard template (sidebar, logged-out header), the mobile header, and the link
+		// this plugin adds above the login form on other pages.
+		// When the admin measured where the visible artwork is, only that part is shown, so
+		// empty space inside the file (common in SVG exports) does not take up room.
+		$trim = '' !== $this->s['login_logo_trim'] ? array_map( 'floatval', explode( ' ', $this->s['login_logo_trim'] ) ) : null;
+		if ( $trim && 5 === count( $trim ) ) {
+			list( $tx, $ty, $tw, $th, $tr ) = $trim;
+
+			$ratio  = round( $tw * $tr * 1000 ) . ' / ' . round( $th * 1000 );
+			$size   = round( 100 / $tw, 3 ) . '% ' . round( 100 / $th, 3 ) . '%';
+			$pos    = ( $tw < 0.9999 ? round( $tx / ( 1 - $tw ) * 100, 3 ) : 0 ) . '% ' . ( $th < 0.9999 ? round( $ty / ( 1 - $th ) * 100, 3 ) : 0 ) . '%';
+			$bg     = 'background: url("' . $url . '") ' . $pos . ' / ' . $size . ' no-repeat;';
+			$center = '';
+		} else {
+			$ratio  = $logo['width'] . ' / ' . $logo['height'];
+			$bg     = 'background: url("' . $url . '") left center / contain no-repeat;';
+			$center = ' background-position: center;';
+		}
+		$box = 'display: block; width: ' . $w . '; max-width: 100%; height: auto; aspect-ratio: ' . $ratio . '; ' . $bg;
+
+		$css  = "/* ── STORE LOGO ── */\n";
+		$css .= '.nahnu-sct-login-logo a, .sc-dashboard__logo a, .sc-dashboard__logged-out-header a { ' . $box . " color: transparent; font-size: 0; }\n";
+		$css .= ".sc-dashboard__logo a > img, .sc-dashboard__logged-out-header a > img, .sc-dashboard__header-mobile .sc-dashboard__logo > img { display: none; }\n";
+		$css .= '.sc-dashboard__header-mobile .sc-dashboard__logo::before { content: ""; ' . $box . " }\n";
+		// Login page: the logo centred over the login card, close to it.
+		$css .= ".nahnu-sct-login-logo { max-width: 400px; margin: var(--sc-spacing-xx-large, 3rem) auto 0; }\n";
+		$css .= ".sc-dashboard__logged-out-header { display: flex; justify-content: center; margin-bottom: calc(-1 * var(--sc-spacing-large, 1.5rem)); }\n";
+		$css .= '.nahnu-sct-login-logo a, .sc-dashboard__logged-out-header a { margin-left: auto; margin-right: auto;' . $center . " }\n\n";
+		return $css;
+	}
+
+	/**
+	 * Layout tweaks for SureCart's dashboard template: sign-in near the top, and
+	 * no Back Home link on phones (logo left, menu button right, as SureCart has them).
+	 * SureCart scopes its rules to the template's body class; "html body" makes
+	 * these win without !important.
+	 */
+	private function dashboard_layout(): string {
+		$p   = 'html body.page-template-template-surecart-dashboard';
+		$css = '';
+		if ( ! empty( $this->s['login_compact'] ) ) {
+			$css .= "/* ── SIGN-IN NEAR THE TOP ── */\n";
+			$css .= $p . " .sc-dashboard__logged-out {\n  min-height: 0;\n  align-items: start;\n  margin-top: clamp(24px, 8vh, 72px);\n}\n\n";
+		}
+		if ( ! empty( $this->s['mobile_hide_back'] ) ) {
+			$css .= "/* ── PHONE HEADER: NO BACK HOME ── */\n@media screen and (max-width: 781px) {\n";
+			$css .= '  ' . $p . " .sc-dashboard__back { display: none; }\n";
+			$css .= "}\n\n";
+		}
+		return $css;
 	}
 
 	// ── Helpers ──

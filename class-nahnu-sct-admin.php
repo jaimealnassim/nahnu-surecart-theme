@@ -222,6 +222,26 @@ class Nahnu_SCT_Admin {
 		echo '</header><div class="nst-rows">';
 	}
 
+	/**
+	 * Media Library picker for the login logo: a hidden ID field plus preview.
+	 */
+	private function logo_picker(): string {
+		$id   = (int) $this->s['login_logo_id'];
+		$logo = $id ? Nahnu_SCT_Settings::logo_image( $id ) : null;
+		$full = $logo ? $logo['url'] : '';
+		$url  = $id ? wp_get_attachment_image_url( $id, 'medium' ) : '';
+		if ( $id && ! $url ) {
+			$url = $full; // SVG has no resized copy.
+		}
+		return '<div class="nst-logo-pick" data-full="' . esc_url( $full ) . '" data-svg="' . ( $logo && $logo['svg'] ? '1' : '' ) . '">'
+			. '<input type="hidden" name="login_logo_id" id="login_logo_id" value="' . esc_attr( (string) $id ) . '">'
+			. '<input type="hidden" name="login_logo_trim" id="login_logo_trim" value="' . esc_attr( $this->s['login_logo_trim'] ) . '">'
+			. '<span class="nst-logo-thumb"' . ( $url ? '' : ' hidden' ) . '><img src="' . esc_url( (string) $url ) . '" alt=""></span>'
+			. '<button type="button" class="nst-btn" id="nst-logo-choose">' . esc_html__( 'Choose logo', 'nahnu-surecart-theme' ) . '</button>'
+			. '<button type="button" class="nst-btn nst-btn--ghost" id="nst-logo-remove"' . ( $id ? '' : ' hidden' ) . '>' . esc_html__( 'Remove', 'nahnu-surecart-theme' ) . '</button>'
+			. '</div>';
+	}
+
 	/** Close a card opened with section_open(). */
 	private function section_close(): void {
 		echo '</div></section>';
@@ -693,7 +713,8 @@ class Nahnu_SCT_Admin {
 	 * @return array<int,array<string,mixed>>
 	 */
 	private function menu_editor_rows(): array {
-		$defaults = Nahnu_SCT_Settings::menu_default_items();
+		$defaults = Nahnu_SCT_Settings::menu_builtin_items();
+		$extras   = Nahnu_SCT_Settings::menu_extra_items();
 		$rows     = array();
 		$seen     = array();
 		foreach ( (array) $this->s['dash_menu'] as $row ) {
@@ -705,7 +726,7 @@ class Nahnu_SCT_Admin {
 				$rows[] = array(
 					'key'   => $key,
 					'label' => '',
-					'show'  => true,
+					'show'  => ! isset( $extras[ $key ] ), // Extra pages start switched off.
 				);
 			}
 		}
@@ -719,13 +740,14 @@ class Nahnu_SCT_Admin {
 	 * @param array  $row   Row values.
 	 */
 	private function menu_editor_row( string $index, array $row ): void {
-		$defaults  = Nahnu_SCT_Settings::menu_default_items();
+		$defaults  = Nahnu_SCT_Settings::menu_builtin_items();
+		$extras    = Nahnu_SCT_Settings::menu_extra_items();
 		$key       = (string) $row['key'];
 		$is_custom = 0 === strpos( $key, 'custom_' );
 		$name      = 'dash_menu[' . $index . ']';
 		$show      = ! empty( $row['show'] );
 		?>
-		<div class="nst-menu-row<?php echo $is_custom ? ' is-custom' : ''; ?>" data-key="<?php echo esc_attr( $key ); ?>">
+		<div class="nst-menu-row<?php echo $is_custom ? ' is-custom' : ''; ?>" data-key="<?php echo esc_attr( $key ); ?>"<?php echo isset( $extras[ $key ] ) ? ' data-extra="' . esc_attr( $extras[ $key ][0] ) . '"' : ''; ?>>
 			<input type="hidden" name="<?php echo esc_attr( $name ); ?>[key]" value="<?php echo esc_attr( $key ); ?>">
 			<span class="nst-menu-move">
 				<button type="button" class="nst-menu-up" aria-label="<?php esc_attr_e( 'Move up', 'nahnu-surecart-theme' ); ?>">&#8593;</button>
@@ -769,7 +791,7 @@ class Nahnu_SCT_Admin {
 	private function menu_editor(): void {
 		$this->section_open(
 			__( 'Side menu', 'nahnu-surecart-theme' ),
-			__( 'Rename, hide and reorder the customer dashboard menu, or add your own links. Leave a label blank to keep SureCart\'s text. Needs SureCart 4.10 or newer.', 'nahnu-surecart-theme' )
+			__( 'Rename, hide and reorder the customer dashboard menu, or add your own links. Licenses, Payment history, Account details and Billing details are other SureCart pages: tick Show to add them. Leave a label blank to keep SureCart\'s text. Needs SureCart 4.10 or newer.', 'nahnu-surecart-theme' )
 		);
 		?>
 		<div class="nst-menu" id="nst-menu">
@@ -795,7 +817,7 @@ class Nahnu_SCT_Admin {
 		</template>
 		<div class="nst-menu-foot">
 			<button type="button" class="nst-av-btn" id="nst-menu-add"><?php esc_html_e( 'Add a link', 'nahnu-surecart-theme' ); ?></button>
-			<span class="nst-menu-note"><?php esc_html_e( 'Items added by other plugins keep their place at the end. Account and Billing live in a separate menu and are not changed here.', 'nahnu-surecart-theme' ); ?></span>
+			<span class="nst-menu-note"><?php esc_html_e( 'Items added by other plugins keep their place at the end. SureCart\'s own Account and Billing links in its separate account menu are not changed here.', 'nahnu-surecart-theme' ); ?></span>
 		</div>
 		<?php
 		$this->section_close();
@@ -860,6 +882,38 @@ class Nahnu_SCT_Admin {
 			),
 			'',
 			'dashboard_sidebar_w'
+		);
+		$this->row(
+			__( 'Hide Back Home on phones', 'nahnu-surecart-theme' ),
+			$this->toggle( 'mobile_hide_back' ),
+			__( 'On phones the top of the account page shows just your logo on the left and the menu button on the right.', 'nahnu-surecart-theme' ),
+			'mobile_hide_back'
+		);
+		$this->section_close();
+
+		$this->section_open( __( 'Login screen', 'nahnu-surecart-theme' ) );
+		$this->row(
+			__( 'Email only', 'nahnu-surecart-theme' ),
+			$this->toggle( 'login_email_only' ),
+			__( 'The login field says "Email address" instead of "Username or Email Address", like a store. Only the wording changes.', 'nahnu-surecart-theme' ),
+			'login_email_only'
+		);
+		$this->row(
+			__( 'Sign-in near the top', 'nahnu-surecart-theme' ),
+			$this->toggle( 'login_compact' ),
+			__( 'SureCart centres the sign-in box in the whole window, which leaves a lot of space above it. This places it near the top instead.', 'nahnu-surecart-theme' ),
+			'login_compact'
+		);
+		$this->row(
+			__( 'Logo', 'nahnu-surecart-theme' ),
+			$this->logo_picker(),
+			__( 'Shown on the login page and at the top of the account sidebar, linked to your home page. Choose an image from the Media Library: PNG, JPG, WebP or SVG (SVG needs a plugin that allows SVG uploads). A transparent background works best.', 'nahnu-surecart-theme' )
+		);
+		$this->row(
+			__( 'Logo width', 'nahnu-surecart-theme' ),
+			$this->text( 'login_logo_width', '160px' ),
+			__( 'From 40px to 400px. Empty uses 160px.', 'nahnu-surecart-theme' ),
+			'login_logo_width'
 		);
 		$this->section_close();
 
